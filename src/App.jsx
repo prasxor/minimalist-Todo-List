@@ -1,11 +1,12 @@
 import './App.css'
+import DesktopNavbar from './components/DesktopNavbar/DesktopNavbar'
 
 function App() {
 
 
   return (
-    <div>
-
+    <div className='appContainer'>
+      <DesktopNavbar/>
     </div>
   )
 }
