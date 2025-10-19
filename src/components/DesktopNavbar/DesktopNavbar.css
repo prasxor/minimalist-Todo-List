@@ -1,18 +1,22 @@
 .DesktopNavbarMainContainer{
     height: 85px;
-    border: 1px solid red;
+    /* border: 1px solid red; */
     display: flex;
     align-items: center;
     justify-content: center;
     width: 80%;
     border-radius: 18px;
-    background-color: #334155;
+    background-color: #1D283A !important;
+    /* background-color:red !important; */
+    border: 2px solid #334155;
     color: white;
     flex-direction: row;
+    top: 5%;
+    position: absolute;
 }
 
 .DesktopNavbarSubContainer1{
-    border: 1px solid green;
+    /* border: 1px solid green; */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -20,29 +24,42 @@
     width: 20%;
     border-top-left-radius: 18px;
     border-bottom-left-radius: 18px;
+    
+}
+
+.DesktopNavbarSubContainer1 h1{
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+    font-size: 22px;
 }
 
 .DesktopNavbarSubContainer2{
-width: 70%;
+width: 60%;
 height: 100%;
 display: flex;
 align-items: center;
 justify-content: center;
-border: 1px solid blue;
+flex-direction: column;
+gap: 4px;
+
+/* border: 1px solid blue; */
 }
 
 .DesktopNavbarSubContainer3{
-    width: 10%;
+    width: 20%;
     height: 100%;
-    border: 1px solid green;border-top-right-radius: 18px;
+    /* border: 1px solid green; */
+    border-top-right-radius: 18px;
     border-bottom-right-radius: 18px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
+    padding-right: 5%;
+    
     
 }
 
 .DesktopNavbarSubContainer3 img{
-    border: 1px solid red;
+    /* border: 1px solid red; */
     height: 50%;
 }
