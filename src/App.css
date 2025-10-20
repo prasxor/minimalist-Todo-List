@@ -7,4 +7,40 @@
   padding: 2%;
   background-color: #0F172A ;
   border: 1px solid red;
+  flex-direction: column;
+}
+
+.Navbar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.AddtodoComp{
+  border: 1px solid green;
+
+}
+
+.AddTodoAndStopWatchComp{
+  height: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  border: 1px solid green;
+}
+.StopwatchComp{
+  border: 1px solid red;
+  
+}
+
+.TodoListSection{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  border: 1px solid green;
+  margin-top: 40px;
 }

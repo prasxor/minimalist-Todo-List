@@ -1,0 +1,11 @@
+.stopWatchCompMainContainer{
+    height: 276px;
+    width: 235px;
+    border: 1px solid blue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 46px;
+    margin-left: 39px;
+    border-radius: 18px;
+}

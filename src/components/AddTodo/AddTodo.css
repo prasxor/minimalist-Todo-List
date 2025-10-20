@@ -1,0 +1,12 @@
+.AddTodoMainContainer{
+    height: 276px;
+    width: 808px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    border: 1px solid red;
+    margin-top: 46px;
+    border-radius: 18px;
+    flex-direction: column;
+    padding: 18px 40px;
+}

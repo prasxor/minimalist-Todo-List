@@ -1,0 +1,9 @@
+.TodoListMainContainer{
+    height: 332px;
+    width: 1082px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid blue;
+    border-radius: 18px;
+}
