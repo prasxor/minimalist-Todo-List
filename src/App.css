@@ -8,6 +8,7 @@
   background-color: #0F172A ;
   border: 1px solid red;
   flex-direction: column;
+  color: white;
 }
 
 .Navbar{
@@ -18,21 +19,27 @@
 
 .AddtodoComp{
   border: 1px solid green;
-
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  flex-direction: column;
 }
 
 .AddTodoAndStopWatchComp{
   height: auto;
-  width: 100%;
+  width: 80%;
+  /* max-width: 1082px; */
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: row;
   border: 1px solid green;
+  /* gap: 39px; */
 }
 .StopwatchComp{
   border: 1px solid red;
-  
+  width: 20%;
 }
 
 .TodoListSection{

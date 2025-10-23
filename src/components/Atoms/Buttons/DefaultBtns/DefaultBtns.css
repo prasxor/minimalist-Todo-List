@@ -1,0 +1,16 @@
+.DefaultbtnsContainer {
+  height: 50px;
+  width: max-content;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: normal;
+  /* margin: 5px; */
+}
