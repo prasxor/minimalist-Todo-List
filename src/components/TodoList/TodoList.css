@@ -1,6 +1,7 @@
 .TodoListMainContainer{
     height: 332px;
-    width: 1082px;
+    /* width: 1082px; */
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
