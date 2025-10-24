@@ -1,20 +1,24 @@
 import React from 'react'
 import "./StopWatchComp.css"
-import DefaultBtns from '../Atoms/Buttons/DefaultBtns/DefaultBtns'
-import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn'
+import Pause from "../../assets/pause.svg"
+import stopwatchPlus from "../../assets/stopwatchPlus.svg"
+import FullScreen from "../../assets/Fullscren.svg"
+import closeIcon from "../../assets/closeIcon.svg"
+import StopWatchBtn from '../Atoms/StopWatchBtns/StopWatchBtn'
+
 
 const StopWatchComp = () => {
     return (
         <div className='stopWatchCompMainContainer'><div className="StopWatchTopContainer">
-            top content
+            <div className='circleDiv'></div>
         </div>
             <div className="StopWatchmiddleContainer">
-                <DefaultBtns />
-                <DefaultBtns />
+                <StopWatchBtn img={closeIcon}/>
+                <StopWatchBtn img={Pause}/>
             </div>
             <div className="StopWatchbottomContainer">
-                <SubmitBtn />
-                <SubmitBtn />
+                <img src={stopwatchPlus} alt="" />
+                <img src={FullScreen} alt="" />
             </div></div>
     )
 }
