@@ -1,0 +1,13 @@
+.circleDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 150px;
+    width: 150px;
+    /* border: 1px solid red; */
+}
+.circleDiv p {
+    position: absolute;
+    text-align: center;
+}

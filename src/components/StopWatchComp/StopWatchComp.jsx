@@ -5,16 +5,17 @@ import stopwatchPlus from "../../assets/stopwatchPlus.svg"
 import FullScreen from "../../assets/Fullscren.svg"
 import closeIcon from "../../assets/closeIcon.svg"
 import StopWatchBtn from '../Atoms/StopWatchBtns/StopWatchBtn'
+import StopWatchTimer from '../StopWatchTimer/StopWatchTimer'
 
 
 const StopWatchComp = () => {
     return (
         <div className='stopWatchCompMainContainer'><div className="StopWatchTopContainer">
-            <div className='circleDiv'></div>
+          <StopWatchTimer/>
         </div>
             <div className="StopWatchmiddleContainer">
-                <StopWatchBtn img={closeIcon}/>
-                <StopWatchBtn img={Pause}/>
+                <StopWatchBtn img={closeIcon} color={'darkred'}/>
+                <StopWatchBtn img={Pause} color={'purple'}/>
             </div>
             <div className="StopWatchbottomContainer">
                 <img src={stopwatchPlus} alt="" />

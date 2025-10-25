@@ -28,7 +28,7 @@
     width: 100%;
     border: 1px solid green;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     flex-direction: row;
     gap: 18px;
@@ -41,12 +41,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    cursor: pointer;
     flex-direction: row;
 }
 
 .circleDiv{
-    background-color: red;
+    /* background-color: red; */
+    outline: 13px solid #8B5CF6;
     height: 134px;
     width: 134px;
     border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.circleDiv p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 35px;
 }

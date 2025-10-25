@@ -48,6 +48,8 @@
   align-items: center;
   justify-content: center;
   height: auto;
-  border: 1px solid green;
+  /* border: 1px solid green; */
   margin-top: 40px;
+  height: 332px;
+  width: 80%;
 }

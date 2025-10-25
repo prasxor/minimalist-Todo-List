@@ -1,10 +1,33 @@
 .TodoListMainContainer{
-    height: 332px;
-    /* width: 1082px; */
+    height: 100%;
     width: 100%;
+    /* width: 100%; */
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid blue;
     border-radius: 18px;
+    background-color: #1D283A;
+    flex-direction: column;
+    border: 2px solid #334155;
+}
+
+.upperContainer{
+    border: 1px solid red;
+    height: 25%;
+    width: 100%;
+    background-color: #242E4C;
+    border: 2px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+}
+
+.bottomContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 75%;
+    width: 100%;
 }
