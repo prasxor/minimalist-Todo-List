@@ -1,6 +1,7 @@
 import React from 'react'
 import "./TodoList.css"
 import DropDown from "../../assets/dropDown.svg"
+import TodoListMainContainer from '../Atoms/TodoListDetails/TodoListMainContainer/TodoListMainContainer'
 
 const TodoList = () => {
   return (
@@ -17,7 +18,8 @@ const TodoList = () => {
         </div>
       </div>
       <div className="bottomContainer">
-
+    <TodoListMainContainer/>
+    <TodoListMainContainer/>
       </div>
     </div>
   )

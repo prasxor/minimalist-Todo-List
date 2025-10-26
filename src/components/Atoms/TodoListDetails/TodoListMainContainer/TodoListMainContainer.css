@@ -1,0 +1,92 @@
+.TodoListSubMainContainer{
+    height: 103px;
+    border: 1px solid red;
+    width: 100%;
+    border-radius: 8px;
+    background-color: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* padding:15px 15px 15px 0px; */
+    /* margin: 24px 46px 15px 46px; */
+}
+
+.importantTag{
+    width: 17px;
+    height: 100%;
+    background-color: #FF0000;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.TodoListContext{
+    height: 100%;
+    width: 70%;
+    border: 1px solid yellow;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 15px;
+}
+.TodoListContextRadio {
+  border: 1px solid blue;
+  height: 100%;
+  width: 30px;
+  margin-right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* position: relative; */
+}
+
+.TodoListContextRadio input[type="radio"] {
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: #60A5FA; /* added color */
+  width: 1.15em;
+  height: 1.15em;
+  border: 0.15em solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-0.075em);
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  --form-control-color: #60A5FA;
+}
+
+.TodoListContextRadio input[type="radio"]::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  background-color: var(--form-control-color);
+  display: block;
+  margin: auto;
+}
+
+.TodoListContextRadio input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+
+.TodoListContextTitles{
+    height: 100%;
+    width: 70%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+.TodoListContextTags{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 14px;
+}
