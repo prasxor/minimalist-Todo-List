@@ -7,6 +7,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    padding: 15px;
     /* padding:15px 15px 15px 0px; */
     /* margin: 24px 46px 15px 46px; */
 }
@@ -26,7 +27,8 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 15px;
+    /* padding: 15px; */
+    flex-direction: row;
 }
 .TodoListContextRadio {
   border: 1px solid blue;
@@ -75,13 +77,21 @@
 
 .TodoListContextTitles{
     height: 100%;
-    width: 70%;
+    width: 100%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
     flex-direction: column;
+    border: 1px solid blue;
+    gap: 8px;
 }
 
+.TodoListContextTitles h3{
+  text-align: left;
+  border:1px solid green;
+  font-size: 17px;
+  font-weight: bold;
+}
 
 .TodoListContextTags{
     display: flex;
@@ -89,4 +99,23 @@
     justify-content: center;
     flex-direction: row;
     gap: 14px;
+}
+
+.HashtagContext{
+  border: 1px solid red;
+  font-size: 15px;
+  font-weight: bold;
+
+}
+
+
+.TodolistRightContainer{
+    border: 1px solid yellow;
+  width: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  height: 100%;
+  /* padding: 15px; */
 }

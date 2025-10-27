@@ -1,0 +1,17 @@
+.CircleBtnContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    width: 30px;
+    border: 1px solid red;
+    border-radius: 50%;
+    opacity: 25%;
+}
+
+.CircleBtnContainer img{
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
