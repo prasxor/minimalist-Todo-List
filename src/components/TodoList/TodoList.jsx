@@ -19,7 +19,7 @@ const TodoList = () => {
       </div>
       <div className="bottomContainer">
     <TodoListMainContainer/>
-    <TodoListMainContainer/>
+    {/* <TodoListMainContainer/> */}
       </div>
     </div>
   )
