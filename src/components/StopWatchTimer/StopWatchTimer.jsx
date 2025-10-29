@@ -7,7 +7,7 @@ const StopWatchTimer = () => {
   return (
 
     <CircularProgress value={40} color='green.400' size='150px'>
-  <CircularProgressLabel>01:34:32</CircularProgressLabel>
+  <CircularProgressLabel size='25px' className='stopwatchtitlenumber'>30:00</CircularProgressLabel>
 </CircularProgress>
   )
 }

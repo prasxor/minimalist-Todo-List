@@ -11,3 +11,13 @@
     position: absolute;
     text-align: center;
 }
+
+.stopwatchtitlenumber{
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid red;
+    height: 50px;
+    width: 50px;
+}
