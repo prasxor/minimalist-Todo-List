@@ -4,7 +4,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 80%;
+    width: 76.7%;
     border-radius: 18px;
     background-color: #1D283A !important;
     /* background-color:red !important; */
@@ -40,9 +40,6 @@ display: flex;
 align-items: center;
 justify-content: center;
 flex-direction: column;
-gap: 4px;
-
-/* border: 1px solid blue; */
 }
 
 .DesktopNavbarSubContainer3{

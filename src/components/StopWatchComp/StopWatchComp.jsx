@@ -11,11 +11,11 @@ import StopWatchTimer from '../StopWatchTimer/StopWatchTimer'
 const StopWatchComp = () => {
     return (
         <div className='stopWatchCompMainContainer'><div className="StopWatchTopContainer">
-          <StopWatchTimer/>
+            <StopWatchTimer />
         </div>
             <div className="StopWatchmiddleContainer">
-                <StopWatchBtn img={closeIcon} color={'darkred'}/>
-                <StopWatchBtn img={Pause} color={'purple'}/>
+                <StopWatchBtn img={closeIcon} color={'darkred'} />
+                <StopWatchBtn img={Pause} color={'purple'} />
             </div>
             <div className="StopWatchbottomContainer">
                 <img src={stopwatchPlus} alt="" />

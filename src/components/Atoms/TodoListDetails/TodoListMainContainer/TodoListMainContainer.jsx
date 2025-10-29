@@ -51,18 +51,17 @@ import CircleBtn from "../../Buttons/CircleBtn/CircleBtn";
 import playBtn from "../../../../assets/playBtn.svg";
 import CloseBtn from "../../../../assets/CloseBtn.svg";
 import RestartBtn from "../../../../assets/RestartBtn.svg";
+import CheckBox from "../../CheckBox/CheckBox";
 
-const TodoListMainContainer = () => {
+const TodoListMainContainer = ({importantTagColor, id}) => {
   return (
     <div className="TodoListSubMainContainer">
-      <div className="importantTag"></div>
+      <div className="importantTag" style={{backgroundColor: importantTagColor}}></div>
 
       <div className="TodoListContext">
         <div className="TodoListContextRadio">
-          <input type="radio" className="radio" id="radio-4" name="group" />
-          <label htmlFor="radio-4"></label>
+       <CheckBox id={id} />
         </div>
-
         <div className="TodoListContextTitles">
           <h3>Lorem ipsum dolor sit.</h3>
           <div className="TodoListContextTags">
