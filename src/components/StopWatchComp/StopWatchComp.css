@@ -17,7 +17,7 @@
 .StopWatchTopContainer{
     height: 70%;
     width: 100%;
-    border: 1px solid blue;
+    /* border: 1px solid blue; */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,7 +26,7 @@
 .StopWatchmiddleContainer{
     height: 20%;
     width: 100%;
-    border: 1px solid green;
+    /* border: 1px solid green; */
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -37,7 +37,7 @@
 .StopWatchbottomContainer{
     height: 10%;
     width: 100%;
-    border: 1px solid red;
+    /* border: 1px solid red; */
     display: flex;
     align-items: center;
     justify-content: space-between;

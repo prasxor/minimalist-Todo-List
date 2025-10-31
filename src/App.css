@@ -6,7 +6,7 @@
   width: 100vw;
   padding: 2%;
   background-color: #0F172A ;
-  border: 1px solid red;
+  /* border: 1px solid red; */
   flex-direction: column;
   color: white;
 }
@@ -19,7 +19,7 @@
 }
 
 .AddtodoComp{
-  border: 1px solid green;
+  /* border: 1px solid green; */
   width: 80%;
   display: flex;
   align-items: center;
@@ -35,11 +35,11 @@
   align-items: center;
   justify-content: center;
   flex-direction: row;
-  border: 1px solid green;
+  /* border: 1px solid green; */
   gap: 39px;
 }
 .StopwatchComp{
-  border: 1px solid red;
+  /* border: 1px solid red; */
   width: 20%;
 }
 

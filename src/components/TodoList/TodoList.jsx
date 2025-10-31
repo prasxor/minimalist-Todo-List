@@ -18,9 +18,9 @@ const TodoList = () => {
         </div>
       </div>
       <div className="bottomContainer">
-    <TodoListMainContainer importantTagColor={"red"} id={"cbx1"}/>
-    <TodoListMainContainer importantTagColor={"orange"} id={"cbx2"}/>
-    <TodoListMainContainer importantTagColor={"skyblue"} id={"cbx3"}/>
+    <TodoListMainContainer importantTagColor={"#FF0000"} id={"cbx1"}/>
+    <TodoListMainContainer importantTagColor={"#F59E0B"} id={"cbx2"}/>
+    <TodoListMainContainer importantTagColor={"#10B981"} id={"cbx3"}/>
     {/* <TodoListMainContainer/> */}
       </div>
     </div>
