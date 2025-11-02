@@ -1,6 +1,5 @@
-.AddTodoMainContainer{
+.AddTodoMainContainer {
     height: 276px;
-    /* width: 808px; */
     width: 100%;
     display: flex;
     align-items: flex-start;
@@ -13,8 +12,7 @@
     background-color: #222C4A;
 }
 
-.AddTodoFirstContainer{
-    /* border: 1px solid yellow; */
+.AddTodoFirstContainer {
     height: 40%;
     width: 100%;
     display: flex;
@@ -23,8 +21,7 @@
     flex-direction: column;
 }
 
-.AddTodoSecondTags{
-   /* border: 1px solid yellow; */
+.AddTodoSecondTags {
     height: 60%;
     width: 100%; 
     display: flex;
@@ -33,8 +30,7 @@
     flex-direction: column;
 }
 
-.AddTodoFirstContainerHeading{
-    /* border: 1px solid red; */
+.AddTodoFirstContainerHeading {
     width: 100%;
     height: 40%;
     display: flex;
@@ -42,18 +38,48 @@
     justify-content: center;
 }
 
-.AddTodoFirstContainerHeading h3{
-    /* border: 1px solid blue; */
+.AddTodoFirstContainerHeading h3 {
     width: 100%;
     height: 100%;
     color: #64748B;
     font-size: 13px;
-    font-weight: bold;
+}
+
+/* New styles for calendar and time picker */
+.TagsBtns {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.TagsBtns > div {
+    opacity: 1 !important;
+}
+
+/* Style the buttons inside calendar and time picker */
+.TagsBtns button {
+    background-color: #334155 !important;
+    color: #94A3B8 !important;
+    border: 1px solid #475569 !important;
+    opacity: 1 !important;
+}
+
+.TagsBtns button:hover {
+    background-color: #475569 !important;
+    color: #E2E8F0 !important;
+}
+
+/* Style the popover content */
+[data-radix-popper-content-wrapper] {
+    opacity: 1 !important;
+    z-index: 50;
+}
+    /* font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     opacity: 0.8;
-}
+} */
 
 .AddTodoFirstContainerInputs{
     width: 100%;

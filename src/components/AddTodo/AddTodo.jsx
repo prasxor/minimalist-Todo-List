@@ -4,10 +4,10 @@ import DefaultBtns from '../Atoms/Buttons/DefaultBtns/DefaultBtns'
 import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn'
 import AddTodoImportantBtn from '../Atoms/Buttons/AddTodoImportantBtn/AddTodoImportantBtn'
 
-// assests imports 
-import calendarIcon from "../../assets/CalenderIcon.svg"
-import ClockIcon from '..//../assets/clockIcon.svg'
-import DateRangePickerCalendarProp from '../Atoms/DateRangePickerCalendarProp/DateRangePickerCalendarProp'
+import { Calendar25 } from "../../components/ui/calendar25";
+import { TimePicker } from "../../components/ui/time-picker";
+
+
 
 const AddTodo = () => {
   return (
@@ -22,12 +22,15 @@ const AddTodo = () => {
       </div>
       <div className='AddTodoSecondTags'>
         <div className="TagsBtns">
-          {/* <DefaultBtns img={calendarIcon} title={"Oct 15, 2025 "}/> */}
-          <DateRangePickerCalendarProp/>
-          <DefaultBtns img={ClockIcon} title={"15:00"}/>
-        <AddTodoImportantBtn important={"High"} bgColor={"#ff000077"} mainColor={"#FF0000"}/>
-        <AddTodoImportantBtn important={"Medium"} bgColor={"#f59f0b71"} mainColor={"#F59E0B"}/>
-        <AddTodoImportantBtn important={"Low"} bgColor={"#10b98173"} mainColor={"#10B981"}/>
+          <div className="inline-flex items-center">
+            <Calendar25 />
+          </div>
+          <div className="inline-flex items-center">
+            <TimePicker />
+          </div>
+          <AddTodoImportantBtn important={"High"} bgColor={"#ff000077"} mainColor={"#FF0000"}/>
+          <AddTodoImportantBtn important={"Medium"} bgColor={"#f59f0b71"} mainColor={"#F59E0B"}/>
+          <AddTodoImportantBtn important={"Low"} bgColor={"#10b98173"} mainColor={"#10B981"}/>
           <DefaultBtns title={"#Tags"}/>
         </div>
         <div className='AddTodoSecondSubmitBtn'>

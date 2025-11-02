@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",                      // Modern JS output
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"], // Browser + modern JS
+    "allowJs": true,                         // ✅ Allow JavaScript files
+    "skipLibCheck": true,                    // Speed up builds
+    "esModuleInterop": true,                 // Easier imports (e.g. import React from 'react')
+    "allowSyntheticDefaultImports": true,    // Allow default imports
+    "strict": false,                         // You can enable later if using TypeScript
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",                      // ✅ React JSX transform
+    "baseUrl": ".",                          // For cleaner imports
+    "paths": {
+      "@/*": ["src/*"]                       // Example alias: import X from '@/components/X'
+    }
+  },
+  "include": ["src"],                         // Only include your source folder
+  "exclude": ["node_modules", "dist"]         // Exclude build output
+}
