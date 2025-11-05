@@ -22,7 +22,7 @@ export function TimePicker() {
             variant="outline"
             className="TimerBtn justify-start text-left font-normal"
           >
-            <Clock className="mr-2 h-4 w-4 text-foreground opacity-100" />
+            <Clock className="mr-2 h-4 w-4 text-foreground opacity-100 clockComp" />
             {time}
           </Button>
         </PopoverTrigger>
@@ -34,7 +34,7 @@ export function TimePicker() {
               setTime(e.target.value)
               setOpen(false)
             }}
-            className="w-[120px] bg-background text-foreground"
+            className="w-[120px] bg-background text-foreground clockInputComp"
           />
         </PopoverContent>
       </Popover>

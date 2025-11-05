@@ -68,8 +68,11 @@
     border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-between;
     padding: 0 20px;
+    height: 50px;
+    /* border: 1px solid red; */
+    gap: 10px;
     
 }
 
@@ -150,13 +153,13 @@
     display: flex;
     align-items: center;
     justify-content:space-around;
-    border: 1px solid blue;
+    /* border: 1px solid blue; */
     
   }
 
   .visible{
     border: 1px solid #64748B;
-    display: static;
+    /* display: static; */
     opacity: 100%;
     z-index: 1;
     background-color: #222C4A;
@@ -167,7 +170,7 @@
   .DateTitle{
     display: flex;
     align-items: center;
-    justify-content:center;
+    justify-content:space-evenly;
     flex-direction: row-reverse;
     padding:0 10px;
     font-weight: bold;
@@ -176,13 +179,37 @@
 
 
   .TimerContainer{
-    border: 1px solid red;
+    /* border: 1px solid red; */
     width: 102px;
     height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* gap: 10px; */
   }
 
   .TimerBtn{
     height: 100%;
     font-weight: bold;
     font-size: 14px;
+    /* border: 1px solid yellow !important; */
+  }
+
+  .clockComp{
+   height: 100%;
+    /* border: 1px solid rgb(136, 255, 0); */
+    width: 22px;
+  }
+
+
+
+  .clockInputComp{
+    /* border: 1px solid green; */
+    border: none;
+    border: 1px solid #64748B !important;
+    /* display: static; */
+    opacity: 100%;
+    z-index: 1;
+    background-color: #222C4A;
+    color: #F8FAFC;
   }
