@@ -24,6 +24,7 @@ const AddTodo = () => {
         <div className="TagsBtns">
           <div className="inline-flex items-center">
             <Calendar25 />
+            
           </div>
           <div className="inline-flex items-center">
             <TimePicker />

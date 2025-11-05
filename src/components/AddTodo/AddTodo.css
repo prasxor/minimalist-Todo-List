@@ -65,7 +65,10 @@
     opacity: 1 !important;
     width: 156px;
     border-radius: 12px;
-
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    
 }
 
 .TagsBtns button:hover {
@@ -140,3 +143,20 @@
     width: 100%;
     /* border: 1px solid blue; */
   }
+
+  .calendarMainContainer{
+    display: flex;
+    align-items: center;
+    justify-content:space-around;
+    border: 1px solid blue;
+  }
+
+  .visible{
+    border: 1px solid #64748B;
+    display: static;
+    opacity: 100%;
+    z-index: 1;
+    background-color: #222C4A;
+    color: #F8FAFC;
+  }
+
