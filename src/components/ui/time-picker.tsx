@@ -15,12 +15,12 @@ export function TimePicker() {
   const [time, setTime] = React.useState("15:00")
 
   return (
-    <div className="flex items-center gap-2">
-      <Popover open={open} onOpenChange={setOpen}>
+    <div className="flex items-center gap-2 TimerContainer">
+      <Popover open={open} onOpenChange={setOpen} >
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-[150px] justify-start text-left font-normal"
+            className="TimerBtn justify-start text-left font-normal"
           >
             <Clock className="mr-2 h-4 w-4 text-foreground opacity-100" />
             {time}

@@ -63,11 +63,13 @@
     color: #94A3B8 !important;
     border: 1px solid #475569 !important;
     opacity: 1 !important;
-    width: 156px;
+    /* width: 156px; */
+    width: max-content;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+    padding: 0 20px;
     
 }
 
@@ -149,6 +151,7 @@
     align-items: center;
     justify-content:space-around;
     border: 1px solid blue;
+    
   }
 
   .visible{
@@ -168,4 +171,18 @@
     flex-direction: row-reverse;
     padding:0 10px;
     font-weight: bold;
+    padding: 0 20px;
+  }
+
+
+  .TimerContainer{
+    border: 1px solid red;
+    width: 102px;
+    height: 50px;
+  }
+
+  .TimerBtn{
+    height: 100%;
+    font-weight: bold;
+    font-size: 14px;
   }
