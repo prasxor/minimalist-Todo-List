@@ -67,7 +67,7 @@
     border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-evenly;
     
 }
 
@@ -160,3 +160,12 @@
     color: #F8FAFC;
   }
 
+
+  .DateTitle{
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    flex-direction: row-reverse;
+    padding:0 10px;
+    font-weight: bold;
+  }

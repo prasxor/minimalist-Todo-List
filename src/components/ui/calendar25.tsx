@@ -16,20 +16,20 @@ import CalendarIcon from "../../assets/calenderIcon.svg"
 
 export function Calendar25() {
   const [open, setOpen] = React.useState(false)
-  const [date, setDate] = React.useState<DateValue | undefined>(undefined)
+  const [date, setDate] = React.useState < DateValue | undefined > (undefined)
 
   return (
     <div className="flex items-center gap-2 calendarMainContainer">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-   
+
           <Button
             variant="outline"
             className="w-[200px] justify-start text-left font-normal DateTitle"
           >
             {date ? date.toString() : "Select date"}
             {/* <ChevronDown className="ml-auto h-4 w-4 opacity-50" /> */}
-            
+            <img src={CalendarIcon} />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
