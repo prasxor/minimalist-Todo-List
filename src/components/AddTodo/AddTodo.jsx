@@ -27,7 +27,7 @@ const AddTodo = () => {
             
           </div>
           <div className="inline-flex items-center">
-            <TimePicker />
+            <TimePicker className="text-white"  style={{ color: "white" }}/>
           </div>
           <AddTodoImportantBtn important={"High"} bgColor={"#ff000077"} mainColor={"#FF0000"}/>
           <AddTodoImportantBtn important={"Medium"} bgColor={"#f59f0b71"} mainColor={"#F59E0B"}/>

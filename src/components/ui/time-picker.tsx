@@ -34,7 +34,7 @@ export function TimePicker() {
               setTime(e.target.value)
               setOpen(false)
             }}
-            className="w-[120px] bg-background text-foreground clockInputComp"
+            className="w-[120px] bg-background text-white clockInputComp" style={{ color: "white" }}
           />
         </PopoverContent>
       </Popover>

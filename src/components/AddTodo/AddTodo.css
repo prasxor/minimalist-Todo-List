@@ -211,5 +211,9 @@
     opacity: 100%;
     z-index: 1;
     background-color: #222C4A;
-    color: #F8FAFC;
+    color: #F8FAFC !important;
+  }
+
+  .clockInputComp input{
+    color: white;
   }
