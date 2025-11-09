@@ -4,8 +4,21 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    border: 2px solid #334155;
+    /* border: 2px solid #334155; */
     margin-top: 46px;
+    border-radius: 18px;
+    flex-direction: column;
+    /* padding: 18px 40px; */
+    background-color: #222C4A;
+}
+
+.AddTodoMainContainer1 {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    border: 2px solid #334155;
     border-radius: 18px;
     flex-direction: column;
     padding: 18px 40px;
