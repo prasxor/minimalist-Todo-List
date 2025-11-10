@@ -25,3 +25,25 @@
     scale: 1.5;
     /* width: 20%; */
 }
+
+.SubmitbtnsContainer1 {
+  height: 20px;
+  width: 100px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  gap: 10px;
+  border-radius: 12px;
+  background-color: #8B5CF6;
+  border: 1px solid #334155;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: normal;
+  
+  /* margin: 5px; */
+  font-size: 12px;
+  font-weight: bold;
+
+}

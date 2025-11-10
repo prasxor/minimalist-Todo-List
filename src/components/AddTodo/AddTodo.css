@@ -90,8 +90,8 @@
 }
 
 .TagsBtns button:hover {
-    background-color: #475569 !important;
-    color: #E2E8F0 !important;
+    /* background-color: #475569 !important; */
+    /* color: #E2E8F0 !important; */
 }
 
 /* Style the popover content */
@@ -123,7 +123,7 @@
     height: 100%;
     background-color: transparent;
     border: none;
-      font-size: 20px;
+    font-size: 20px;
     color: #F8FAFC;
     font-weight: 500;
     font-family: "Inter", sans-serif;
@@ -230,3 +230,20 @@
   .clockInputComp input{
     color: white;
   }
+
+
+  /* Active state colors for priority buttons */
+button[data-priority='High'].active {
+  background-color: #EF4444 !important;
+  color: #fff !important;
+}
+
+button[data-priority='Medium'].active {
+  background-color: #F59E0B !important;
+  color: #fff !important;
+}
+
+button[data-priority='Low'].active {
+  background-color: #10B981 !important;
+  color: #fff !important;
+}

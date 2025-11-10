@@ -36,7 +36,7 @@ const StyledWrapper = styled.div`
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: rgba(34, 50, 84, 0.03);
+    background: rgba(34, 50, 84, 0.1);
     opacity: 0;
     transition: opacity 0.2s ease;
   }

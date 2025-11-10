@@ -1,12 +1,12 @@
-import React, { useState } from 'react'
-import "./AddTodo.css"
-import DefaultBtns from '../Atoms/Buttons/DefaultBtns/DefaultBtns'
-import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn'
-import AddTodoImportantBtn from '../Atoms/Buttons/AddTodoImportantBtn/AddTodoImportantBtn'
+// import React, { useState } from 'react'
+// import "./AddTodo.css"
+// import DefaultBtns from '../Atoms/Buttons/DefaultBtns/DefaultBtns'
+// import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn'
+// import AddTodoImportantBtn from '../Atoms/Buttons/AddTodoImportantBtn/AddTodoImportantBtn'
 
-import { Calendar25 } from "../../components/ui/calendar25";
-import { TimePicker } from "../../components/ui/time-picker";
-import TagPopup from '../Atoms/TagPopup/TagPopup'
+// import { Calendar25 } from "../../components/ui/calendar25";
+// import { TimePicker } from "../../components/ui/time-picker";
+// import TagPopup from '../Atoms/TagPopup/TagPopup'
 
 
 
@@ -65,177 +65,295 @@ import TagPopup from '../Atoms/TagPopup/TagPopup'
 // export default AddTodo
 
 
-const tailwindStyles = `
-    .animate-fadeInUp {
-        animation: fadeInUp 0.2s ease-out;
-    }
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-`;
+// const tailwindStyles = `
+//     .animate-fadeInUp {
+//         animation: fadeInUp 0.2s ease-out;
+//     }
+//     @keyframes fadeInUp {
+//         from {
+//             opacity: 0;
+//             transform: translateY(10px);
+//         }
+//         to {
+//             opacity: 1;
+//             transform: translateY(0);
+//         }
+//     }
+// `;
+
+// const AddTodo = () => {
+//     // Functional States
+//     const [taskText, setTaskText] = useState('');
+//     const [taskDate, setTaskDate] = useState('Today'); // Mock for date selection
+//     const [taskTime, setTaskTime] = useState('10:00 AM'); // Mock for time selection
+
+//     // UI States
+//     const [activeBtn, setActiveBtn] = useState(null); // Priority state
+//     const [showTagPopup, setShowTagPopup] = useState(false);
+//     const [selectedTags, setSelectedTags] = useState(['work', 'urgent']);
+//     const [submissionMessage, setSubmissionMessage] = useState(null);
+
+//     const btns = [
+//         { id: 1, label: "High", bg: "#F8717177", main: "#EF4444" },
+//         { id: 2, label: "Medium", bg: "#FBBF2477", main: "#F59E0B" },
+//         { id: 3, label: "Low", bg: "#6EE7B777", main: "#10B981" },
+//     ];
+
+//     const toggleTagPopup = () => {
+//         setShowTagPopup(prev => !prev);
+//         setSubmissionMessage(null); // Clear messages when interacting
+//     };
+
+//     const handleAddTag = (tag) => {
+//         setSelectedTags(prev => [...prev, tag]);
+//     };
+
+//     const handleRemoveTag = (tagToRemove) => {
+//         setSelectedTags(prev => prev.filter(tag => tag !== tagToRemove));
+//     };
+
+//     const handleSubmit = (e) => {
+//         e.preventDefault();
+
+//         if (!taskText.trim()) {
+//             setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
+//             return;
+//         }
+
+//         const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
+
+//         const taskObject = {
+//             id: Date.now(),
+//             task: taskText.trim(),
+//             priority: priorityLabel,
+//             tags: selectedTags,
+//             date: taskDate,
+//             time: taskTime,
+//             isCompleted: false,
+//         };
+
+//         // Log the JSON object to the console as requested
+//         console.log("--- New Task Object (JSON) ---");
+//         console.log(JSON.stringify(taskObject, null, 2));
+//         console.log("----------------------------");
+
+//         // Display success message in the UI
+//         setSubmissionMessage({ 
+//             type: 'success', 
+//             text: 'Task added successfully!',
+//             data: taskObject
+//         });
+
+//         // Reset form for next entry
+//         setTaskText('');
+//         setActiveBtn(null);
+//         setSelectedTags([]);
+//     };
+
+//     return (
+//         <div className=" AddTodoMainContainer">
+//             <style>{tailwindStyles}</style>
+
+//             <form 
+//                 onSubmit={handleSubmit} 
+//                 // Matches .AddTodoMainContainer
+//                 className='AddTodoMainContainer1'
+//             >
+
+//                 {/* AddTodoFirstContainer */}
+//                 <div className='AddTodoFirstContainer'>
+//                     {/* AddTodoFirstContainerHeading */}
+//                     <div className='w-full h-[40%] flex items-start justify-center'>
+//                         <h3 className='w-full text-left text-[#64748B] text-[13px] font-bold'>QUICK ADD</h3>
+//                     </div>
+//                     {/* AddTodoFirstContainerInputs */}
+//                     <div className='w-full h-[50%] flex items-center justify-start border-b-2 border-[#334155] AddTodoFirstContainerInputs'>
+//                         <input
+//                             type="text"
+//                             value={taskText}
+//                             onChange={(e) => {
+//                                 setTaskText(e.target.value);
+//                                 setSubmissionMessage(null);
+//                             }}
+//                             placeholder="What's on your mind?"
+//                             // Matches input styles
+//                             className="w-full h-full border-none bg-transparent text-[20px] text-[#F8FAFC] font-medium outline-none placeholder:text-[#F8FAFC] placeholder:opacity-80"
+//                         />
+//                     </div>
+//                 </div>
+
+//                 {/* AddTodoSecondTags */}
+//                 <div className='h-[60%] w-full flex flex-col items-start justify-center'>
+//                     {/* TagsBtns (h: 60%) */}
+//                     <div className="TagsBtns flex items-center justify-start flex-row h-[60%] w-full gap-5 relative z-10" >
+
+//                         {/* Date and Time (Mocks) */}
+//                         <div className="inline-flex items-center">
+//                             <Calendar25 date={taskDate} onDateChange={setTaskDate} />
+//                         </div>
+//                         <div className="inline-flex items-center">
+//                             <TimePicker time={taskTime} onTimeChange={setTaskTime} />
+//                         </div>
+
+//                         {btns.map((btn) => ( 
+//                             <AddTodoImportantBtn
+//                                 key={btn.id}
+//                                 important={btn.label}
+//                                 bgColor={btn.bg}
+//                                 mainColor={btn.main}
+//                                 isActive={activeBtn === btn.id}
+//                                 onClick={() => setActiveBtn(btn.id)}
+//                             />
+//                         ))}
+// {/*                         
+//                         <div className='relative'>
+//                             <DefaultBtns
+//                                 title={"#Tags"}
+//                                 onClick={toggleTagPopup}
+//                                 selectedTags={selectedTags} 
+//                                 isActive={showTagPopup || selectedTags.length > 0}
+//                             />
+//                             {showTagPopup && (
+//                                 <TagPopup
+//                                     tags={selectedTags}
+//                                     onAddTag={handleAddTag}
+//                                     onRemoveTag={handleRemoveTag}
+//                                     onClose={toggleTagPopup}
+//                                 />
+//                             )}
+//                         </div> */}
+//                     </div>
+
+//                     <div className='AddTodoSecondSubmitBtn flex items-center justify-end h-[40%] w-full'>
+//                         <SubmitBtn />
+//                     </div>
+//                 </div>
+//             </form>
+
+
+//         </div>
+//     );
+// }
+
+// export default AddTodo;
+
+
+import React, { useState } from 'react';
+import "./AddTodo.css";
+import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn';
+import AddTodoImportantBtn from '../Atoms/Buttons/AddTodoImportantBtn/AddTodoImportantBtn';
+import { Calendar25 } from "../../components/ui/calendar25";
+import { TimePicker } from "../../components/ui/time-picker";
 
 const AddTodo = () => {
-    // Functional States
-    const [taskText, setTaskText] = useState('');
-    const [taskDate, setTaskDate] = useState('Today'); // Mock for date selection
-    const [taskTime, setTaskTime] = useState('10:00 AM'); // Mock for time selection
+  // Functional States
+  const [taskText, setTaskText] = useState('');
+  const [taskDate, setTaskDate] = useState(new Date());
+  const [taskTime, setTaskTime] = useState('10:00 AM');
 
-    // UI States
-    const [activeBtn, setActiveBtn] = useState(null); // Priority state
-    const [showTagPopup, setShowTagPopup] = useState(false);
-    const [selectedTags, setSelectedTags] = useState(['work', 'urgent']);
-    const [submissionMessage, setSubmissionMessage] = useState(null);
+  // UI States
+  const [activeBtn, setActiveBtn] = useState(null);
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [submissionMessage, setSubmissionMessage] = useState(null);
 
-    const btns = [
-        { id: 1, label: "High", bg: "#F8717177", main: "#EF4444" },
-        { id: 2, label: "Medium", bg: "#FBBF2477", main: "#F59E0B" },
-        { id: 3, label: "Low", bg: "#6EE7B777", main: "#10B981" },
-    ];
+  const btns = [
+    { id: 1, label: "High", bg: "#F8717177", main: "#EF4444" },
+    { id: 2, label: "Medium", bg: "#FBBF2477", main: "#F59E0B" },
+    { id: 3, label: "Low", bg: "#6EE7B777", main: "#10B981" },
+  ];
 
-    const toggleTagPopup = () => {
-        setShowTagPopup(prev => !prev);
-        setSubmissionMessage(null); // Clear messages when interacting
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!taskText.trim()) {
+      setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
+      return;
+    }
+
+    // defensive date formatting
+    const formattedDate =
+      taskDate instanceof Date && !isNaN(taskDate)
+        ? taskDate.toDateString().split(' ').slice(1, 3).join(' ')
+        : '';
+
+    const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
+
+    const taskObject = {
+      id: Date.now(),
+      task: taskText.trim(),
+      priority: priorityLabel,
+      tags: selectedTags,
+      date: formattedDate,
+      time: taskTime,
+      isCompleted: false,
     };
 
-    const handleAddTag = (tag) => {
-        setSelectedTags(prev => [...prev, tag]);
-    };
+    try {
+      const existingTodos = JSON.parse(localStorage.getItem("todos")) || [];
+      existingTodos.push(taskObject);
+      localStorage.setItem("todos", JSON.stringify(existingTodos));
+    } catch (error) {
+      console.error("Failed to save todos to localStorage:", error);
+    }
 
-    const handleRemoveTag = (tagToRemove) => {
-        setSelectedTags(prev => prev.filter(tag => tag !== tagToRemove));
-    };
+    setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
+    setTaskText('');
+    setActiveBtn(null);
+    setSelectedTags([]);
+  };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-
-        if (!taskText.trim()) {
-            setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
-            return;
-        }
-        
-        const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
-
-        const taskObject = {
-            id: Date.now(),
-            task: taskText.trim(),
-            priority: priorityLabel,
-            tags: selectedTags,
-            date: taskDate,
-            time: taskTime,
-            isCompleted: false,
-        };
-
-        // Log the JSON object to the console as requested
-        console.log("--- New Task Object (JSON) ---");
-        console.log(JSON.stringify(taskObject, null, 2));
-        console.log("----------------------------");
-
-        // Display success message in the UI
-        setSubmissionMessage({ 
-            type: 'success', 
-            text: 'Task added successfully!',
-            data: taskObject
-        });
-
-        // Reset form for next entry
-        setTaskText('');
-        setActiveBtn(null);
-        setSelectedTags([]);
-    };
-
-    return (
-        <div className=" AddTodoMainContainer">
-            <style>{tailwindStyles}</style>
-            
-            <form 
-                onSubmit={handleSubmit} 
-                // Matches .AddTodoMainContainer
-                className='AddTodoMainContainer1'
-            >
-                
-                {/* AddTodoFirstContainer */}
-                <div className='AddTodoFirstContainer'>
-                    {/* AddTodoFirstContainerHeading */}
-                    <div className='w-full h-[40%] flex items-start justify-center'>
-                        <h3 className='w-full text-left text-[#64748B] text-[13px] font-bold'>QUICK ADD</h3>
-                    </div>
-                    {/* AddTodoFirstContainerInputs */}
-                    <div className='w-full h-[50%] flex items-center justify-start border-b-2 border-[#334155]'>
-                        <input
-                            type="text"
-                            value={taskText}
-                            onChange={(e) => {
-                                setTaskText(e.target.value);
-                                setSubmissionMessage(null);
-                            }}
-                            placeholder="What's on your mind?"
-                            // Matches input styles
-                            className="w-full h-full border-none bg-transparent text-[20px] text-[#F8FAFC] font-medium outline-none placeholder:text-[#F8FAFC] placeholder:opacity-80"
-                        />
-                    </div>
-                </div>
-
-                {/* AddTodoSecondTags */}
-                <div className='h-[60%] w-full flex flex-col items-start justify-center'>
-                    {/* TagsBtns (h: 60%) */}
-                    <div className="TagsBtns flex items-center justify-start flex-row h-[60%] w-full gap-5 relative z-10" >
-                        
-                        {/* Date and Time (Mocks) */}
-                        <div className="inline-flex items-center">
-                            <Calendar25 date={taskDate} onDateChange={setTaskDate} />
-                        </div>
-                        <div className="inline-flex items-center">
-                            <TimePicker time={taskTime} onTimeChange={setTaskTime} />
-                        </div>
-                        
-                        {/* Priority Buttons */}
-                        {btns.map((btn) => ( 
-                            <AddTodoImportantBtn
-                                key={btn.id}
-                                important={btn.label}
-                                bgColor={btn.bg}
-                                mainColor={btn.main}
-                                isActive={activeBtn === btn.id}
-                                onClick={() => setActiveBtn(btn.id)}
-                            />
-                        ))}
-                        
-                        {/* Hashtag Button with Popup Logic */}
-                        <div className='relative'>
-                            <DefaultBtns
-                                title={"#Tags"}
-                                onClick={toggleTagPopup}
-                                selectedTags={selectedTags} 
-                                isActive={showTagPopup || selectedTags.length > 0}
-                            />
-                            {showTagPopup && (
-                                <TagPopup
-                                    tags={selectedTags}
-                                    onAddTag={handleAddTag}
-                                    onRemoveTag={handleRemoveTag}
-                                    onClose={toggleTagPopup}
-                                />
-                            )}
-                        </div>
-                    </div>
-
-                    {/* AddTodoSecondSubmitBtn (h: 40%) */}
-                    <div className='AddTodoSecondSubmitBtn flex items-center justify-end h-[40%] w-full'>
-                        <SubmitBtn />
-                    </div>
-                </div>
-            </form>
-            
-            
+  return (
+    <div className="AddTodoMainContainer">
+      <form onSubmit={handleSubmit} className='AddTodoMainContainer1'>
+        <div className='AddTodoFirstContainer'>
+          <div className='AddTodoFirstContainerHeading'>
+            <h3>QUICK ADD</h3>
+          </div>
+          <div className='AddTodoFirstContainerInputs'>
+            <input
+              type="text"
+              value={taskText}
+              onChange={(e) => setTaskText(e.target.value)}
+              placeholder="What's on your mind?"
+            />
+          </div>
         </div>
-    );
-}
+
+        <div className='AddTodoSecondTags'>
+          <div className="TagsBtns">
+            {/* Calendar */}
+            <div className="inline-flex items-center">
+              <Calendar25
+                date={taskDate}
+                onDateChange={(newDate) => {
+                  if (newDate instanceof Date && !isNaN(newDate)) setTaskDate(newDate);
+                }}
+              />
+            </div>
+
+            {/* Time Picker */}
+            <div className="inline-flex items-center">
+              <TimePicker time={taskTime} onTimeChange={setTaskTime} />
+            </div>
+
+            {/* Priority Buttons */}
+            {btns.map((btn) => (
+              <AddTodoImportantBtn
+                key={btn.id}
+                important={btn.label}
+                isActive={activeBtn === btn.id}
+                onClick={() => setActiveBtn(btn.id)}
+              />
+            ))}
+          </div>
+
+          <div className='AddTodoSecondSubmitBtn'>
+            <SubmitBtn />
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
 
 export default AddTodo;

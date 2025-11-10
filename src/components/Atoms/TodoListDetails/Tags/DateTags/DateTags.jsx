@@ -1,10 +1,10 @@
 import React from 'react'
 import "./DateTags.css"
 
-const DateTags = () => {
+const DateTags = ({data}) => {
     return (
         <div className='DateTagsContainer'>
-            <p>15 Oct</p>
+            <p>{data}</p>
         </div>
     )
 }
