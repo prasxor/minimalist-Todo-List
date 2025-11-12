@@ -1,12 +1,13 @@
 .DateTagsContainer {
   height: 26px;
   /* border: 1px solid red; */
-  width: 64px;
+  width: max-content;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #121F45;
+  padding: 10px;
 }
 
 .DateTagsContainer p{
