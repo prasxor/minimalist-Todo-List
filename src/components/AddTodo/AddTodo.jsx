@@ -254,8 +254,8 @@ const AddTodo = () => {
   // UI States
   const [activeBtn, setActiveBtn] = useState(null);
   const [selectedTags, setSelectedTags] = useState([]);
-  const [submissionMessage, setSubmissionMessage] = useState(null);
-  const [todos, setTodos] = useState([]);
+  // const [submissionMessage, setSubmissionMessage] = useState(null);
+  // const [todos, setTodos] = useState([]);
 
 
   const btns = [
