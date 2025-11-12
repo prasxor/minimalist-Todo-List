@@ -88,7 +88,7 @@
 // export default TodoListMainContainer;
 
 
-import React from "react";
+import React, { useState } from "react";
 import "./TodoListMainContainer.css";
 import DateTags from "../Tags/DateTags/DateTags";
 import CircleBtn from "../../Buttons/CircleBtn/CircleBtn";
@@ -98,19 +98,30 @@ import RestartBtn from "../../../../assets/RestartBtn.svg";
 import CheckBox from "../../CheckBox/CheckBox";
 
 const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags = [] }) => {
+
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  const handleCheckboxChange = (e) => {
+    setIsCompleted(e.target.checked);
+  };
   return (
     <div className="TodoListSubMainContainer">
       <div className="importantTag" style={{ backgroundColor: importantTagColor }}></div>
 
       <div className="TodoListContext">
         <div className="TodoListContextRadio">
-          <CheckBox id={id} />
+        <CheckBox id={id} checked={isCompleted} onChange={handleCheckboxChange} />
+
         </div>
 
         <div className="TodoListContextTitles">
-          <h3>{title}</h3>
+          <h3  style={{
+            textDecoration: isCompleted ? "line-through" : "none",
+            color: isCompleted ? "#888" : "#fff",
+            transition: "all 0.2s ease",
+          }}>{title}</h3>
           <div className="TodoListContextTags">
-            <DateTags data={date} />
+            {/* <DateTags data={date} /> */}
             <DateTags data={time} />
             {/* {tags.map((tag, index) => (
               <p className="HashtagContext" key={index}>

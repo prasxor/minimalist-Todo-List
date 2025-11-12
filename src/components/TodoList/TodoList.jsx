@@ -38,23 +38,30 @@ import DropDown from "../../assets/dropDown.svg";
 import TodoListMainContainer from '../Atoms/TodoListDetails/TodoListMainContainer/TodoListMainContainer';
 
 const TodoList = () => {
-  const [todos, setTodos] = useState([]);
+const [todos, setTodos] = useState([]);
 
-  // Fetch from localStorage when component mounts
-  useEffect(() => {
+// Load todos from localStorage on mount
+useEffect(() => {
+  const loadTodos = () => {
     const storedTodos = JSON.parse(localStorage.getItem("todos")) || [];
     setTodos(storedTodos);
-  }, []);
+  };
 
-  // Optional: handle refresh if localStorage changes externally
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const updated = JSON.parse(localStorage.getItem("todos")) || [];
-      setTodos(updated);
-    };
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
+  loadTodos(); // initial load
+
+  // Listen for the custom update event from AddTodo
+  window.addEventListener("todosUpdated", loadTodos);
+
+  // Optional: Also react to storage changes from other tabs
+  window.addEventListener("storage", loadTodos);
+
+  // Cleanup listeners on unmount
+  return () => {
+    window.removeEventListener("todosUpdated", loadTodos);
+    window.removeEventListener("storage", loadTodos);
+  };
+}, []);
+
 
   return (
     <div className='TodoListMainContainer' style={{ overflowY: "auto", maxHeight: "400px" }}>

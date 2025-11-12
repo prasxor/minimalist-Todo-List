@@ -248,13 +248,15 @@ import { TimePicker } from "../../components/ui/time-picker";
 const AddTodo = () => {
   // Functional States
   const [taskText, setTaskText] = useState('');
-  const [taskDate, setTaskDate] = useState(new Date());
-  const [taskTime, setTaskTime] = useState('10:00 AM');
+  // const [taskDate, setTaskDate] = useState(new Date());
+  const [taskTime, setTaskTime] = useState('');
 
   // UI States
   const [activeBtn, setActiveBtn] = useState(null);
   const [selectedTags, setSelectedTags] = useState([]);
   const [submissionMessage, setSubmissionMessage] = useState(null);
+  const [todos, setTodos] = useState([]);
+
 
   const btns = [
     { id: 1, label: "High", bg: "#F8717177", main: "#EF4444" },
@@ -263,44 +265,42 @@ const AddTodo = () => {
   ];
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!taskText.trim()) {
-      setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
-      return;
-    }
+  if (!taskText.trim()) {
+    setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
+    return;
+  }
 
-    // defensive date formatting
-    const formattedDate =
-      taskDate instanceof Date && !isNaN(taskDate)
-        ? taskDate.toDateString().split(' ').slice(1, 3).join(' ')
-        : '';
+  const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
 
-    const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
-
-    const taskObject = {
-      id: Date.now(),
-      task: taskText.trim(),
-      priority: priorityLabel,
-      tags: selectedTags,
-      date: formattedDate,
-      time: taskTime,
-      isCompleted: false,
-    };
-
-    try {
-      const existingTodos = JSON.parse(localStorage.getItem("todos")) || [];
-      existingTodos.push(taskObject);
-      localStorage.setItem("todos", JSON.stringify(existingTodos));
-    } catch (error) {
-      console.error("Failed to save todos to localStorage:", error);
-    }
-
-    setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
-    setTaskText('');
-    setActiveBtn(null);
-    setSelectedTags([]);
+  const taskObject = {
+    id: Date.now(),
+    task: taskText.trim(),
+    priority: priorityLabel,
+    tags: selectedTags,
+    time: taskTime,
+    isCompleted: false,
   };
+
+  try {
+    const existingTodos = JSON.parse(localStorage.getItem("todos")) || [];
+    const updatedTodos = [...existingTodos, taskObject];
+
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    // setTodos(updatedTodos); 
+    window.dispatchEvent(new Event("todosUpdated"));
+  } catch (error) {
+    console.error("Failed to save todos to localStorage:", error);
+  }
+
+  setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
+  setTaskText('');
+  setActiveBtn(null);
+  setSelectedTags([]);
+};
+
+
 
   return (
     <div className="AddTodoMainContainer">
@@ -322,14 +322,14 @@ const AddTodo = () => {
         <div className='AddTodoSecondTags'>
           <div className="TagsBtns">
             {/* Calendar */}
-            <div className="inline-flex items-center">
-              <Calendar25
+            {/*   <div className="inline-flex items-center">
+             <Calendar25
                 date={taskDate}
                 onDateChange={(newDate) => {
                   if (newDate instanceof Date && !isNaN(newDate)) setTaskDate(newDate);
                 }}
-              />
-            </div>
+              /> 
+            </div>*/}
 
             {/* Time Picker */}
             <div className="inline-flex items-center">

@@ -92,7 +92,7 @@ import {
 
 export function TimePicker() {
   const [open, setOpen] = React.useState(false)
-  const [time, setTime] = React.useState("03:00 PM")
+  const [time, setTime] = React.useState("")
   const [tempTime, setTempTime] = React.useState("15:00")
 
   function formatTimeTo12Hour(time24: string) {
