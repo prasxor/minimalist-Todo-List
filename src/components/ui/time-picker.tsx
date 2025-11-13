@@ -89,11 +89,9 @@ import {
   PopoverContent,
   PopoverTrigger, 
 } from "./popover"
-
-export function TimePicker() {
+export function TimePicker({ time, onTimeChange }) {
   const [open, setOpen] = React.useState(false)
-  const [time, setTime] = React.useState("")
-  const [tempTime, setTempTime] = React.useState("15:00")
+  const [tempTime, setTempTime] = React.useState(time || "15:00")
 
   function formatTimeTo12Hour(time24: string) {
     const [hourStr, minute] = time24.split(":")
@@ -104,20 +102,13 @@ export function TimePicker() {
     return `${hour.toString().padStart(2, "0")}:${minute} ${ampm}`
   }
 
-  function formatTimeTo24Hour(time12: string) {
-    const [timeStr, ampm] = time12.split(" ")
-    let [hour, minute] = timeStr.split(":").map(Number)
-    if (ampm === "PM" && hour !== 12) hour += 12
-    if (ampm === "AM" && hour === 12) hour = 0
-    return `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`
-  }
-
   function handleTimeChange(e: React.ChangeEvent<HTMLInputElement>) {
     setTempTime(e.target.value)
   }
 
   function handleConfirm() {
-    setTime(formatTimeTo12Hour(tempTime))
+    const formatted = formatTimeTo12Hour(tempTime)
+    onTimeChange?.(formatted)  // notify parent
     setOpen(false)
   }
 
@@ -130,7 +121,7 @@ export function TimePicker() {
             className="w-[150px] justify-start text-left font-normal text-[#F8FAFC]"
           >
             <Clock className="mr-2 h-4 w-4 opacity-100 text-[#F8FAFC]" />
-            {time}
+            {time || "Select time"}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-full flex justify-center items-center flex-col p-2 text-[#F8FAFC]" align="center">

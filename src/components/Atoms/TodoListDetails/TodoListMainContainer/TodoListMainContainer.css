@@ -1,5 +1,6 @@
 .TodoListSubMainContainer {
   height: 103px;
+  min-height: 103px;
   width: 100%;
   border-radius: 8px;
   background-color: #0f172a;

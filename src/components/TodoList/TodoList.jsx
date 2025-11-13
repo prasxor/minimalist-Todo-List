@@ -36,6 +36,7 @@ import React, { useEffect, useState } from 'react';
 import "./TodoList.css";
 import DropDown from "../../assets/dropDown.svg";
 import TodoListMainContainer from '../Atoms/TodoListDetails/TodoListMainContainer/TodoListMainContainer';
+import { HiDotsVertical } from "react-icons/hi";
 
 const TodoList = () => {
 const [todos, setTodos] = useState([]);
@@ -73,7 +74,8 @@ useEffect(() => {
           </div>
         </div>
         <div className="upperCotainerRight">
-          <img src={DropDown} alt="Dropdown" />
+          {/* <img src={DropDown} alt="Dropdown" /> */}
+          <HiDotsVertical />
         </div>
       </div>
 
