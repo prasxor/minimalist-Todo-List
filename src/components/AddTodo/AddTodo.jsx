@@ -244,6 +244,7 @@ import SubmitBtn from '../Atoms/Buttons/SubmitBtn/SubmitBtn';
 import AddTodoImportantBtn from '../Atoms/Buttons/AddTodoImportantBtn/AddTodoImportantBtn';
 import { Calendar25 } from "../../components/ui/calendar25";
 import { TimePicker } from "../../components/ui/time-picker";
+import { DurationPicker } from '../ui/DurationPicker';
 
 const AddTodo = () => {
   // Functional States
@@ -254,7 +255,14 @@ const AddTodo = () => {
   // UI States
   const [activeBtn, setActiveBtn] = useState(null);
   const [selectedTags, setSelectedTags] = useState([]);
-  // const [submissionMessage, setSubmissionMessage] = useState(null);
+  const [submissionMessage, setSubmissionMessage] = useState(null);
+  const [taskDuration, setTaskDuration] = useState({ hours: 0, minutes: 0 });
+  // Inside AddTodo.jsx
+
+const [duration, setDuration] = useState({ hrs: 0, mins: 0 });
+// const [showDurationDropdown, setShowDurationDropdown] = useState(false);
+
+
   // const [todos, setTodos] = useState([]);
 
 
@@ -265,40 +273,41 @@ const AddTodo = () => {
   ];
 
   const handleSubmit = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!taskText.trim()) {
-    setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
-    return;
-  }
+    if (!taskText.trim()) {
+      setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
+      return;
+    }
 
-  const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
+    const priorityLabel = btns.find(b => b.id === activeBtn)?.label || 'None';
 
-  const taskObject = {
-    id: Date.now(),
-    task: taskText.trim(),
-    priority: priorityLabel,
-    tags: selectedTags,
-    time: taskTime,
-    isCompleted: false,
+    const taskObject = {
+      id: Date.now(),
+      task: taskText.trim(),
+      priority: priorityLabel,
+      // tags: selectedTags,
+      time: taskTime,
+      duration,
+      isCompleted: false,
+    };
+
+    try {
+      const existingTodos = JSON.parse(localStorage.getItem("todos")) || [];
+      const updatedTodos = [...existingTodos, taskObject];
+
+      localStorage.setItem("todos", JSON.stringify(updatedTodos));
+      // setTodos(updatedTodos); 
+      window.dispatchEvent(new Event("todosUpdated"));
+    } catch (error) {
+      console.error("Failed to save todos to localStorage:", error);
+    }
+
+    setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
+    setTaskText('');
+    setActiveBtn(null);
+    setSelectedTags([]);
   };
-
-  try {
-    const existingTodos = JSON.parse(localStorage.getItem("todos")) || [];
-    const updatedTodos = [...existingTodos, taskObject];
-
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
-    // setTodos(updatedTodos); 
-    window.dispatchEvent(new Event("todosUpdated"));
-  } catch (error) {
-    console.error("Failed to save todos to localStorage:", error);
-  }
-
-  setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
-  setTaskText('');
-  setActiveBtn(null);
-  setSelectedTags([]);
-};
 
 
 
@@ -345,6 +354,7 @@ const AddTodo = () => {
                 onClick={() => setActiveBtn(btn.id)}
               />
             ))}
+            <DurationPicker duration={taskDuration} onDurationChange={setTaskDuration} />
           </div>
 
           <div className='AddTodoSecondSubmitBtn'>

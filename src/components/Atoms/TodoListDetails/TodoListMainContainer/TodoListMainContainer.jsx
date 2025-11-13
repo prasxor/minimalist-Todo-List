@@ -97,7 +97,7 @@ import CloseBtn from "../../../../assets/CloseBtn.svg";
 import RestartBtn from "../../../../assets/RestartBtn.svg";
 import CheckBox from "../../CheckBox/CheckBox";
 
-const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags = [] }) => {
+const TodoListMainContainer = ({ importantTagColor, id, title, date, duration, time, tags = [] }) => {
 
   const [isCompleted, setIsCompleted] = useState(false);
 
@@ -110,12 +110,12 @@ const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags 
 
       <div className="TodoListContext">
         <div className="TodoListContextRadio">
-        <CheckBox id={id} checked={isCompleted} onChange={handleCheckboxChange} />
+          <CheckBox id={id} checked={isCompleted} onChange={handleCheckboxChange} />
 
         </div>
 
         <div className="TodoListContextTitles">
-          <h3  style={{
+          <h3 style={{
             textDecoration: isCompleted ? "line-through" : "none",
             color: isCompleted ? "#888" : "#fff",
             transition: "all 0.2s ease",
@@ -123,11 +123,14 @@ const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags 
           <div className="TodoListContextTags">
             {/* <DateTags data={date} /> */}
             <DateTags data={time} />
-            {/* {tags.map((tag, index) => (
-              <p className="HashtagContext" key={index}>
-                <span>#</span><span>{tag}</span>
-              </p>
-            ))} */}
+            <p className="HashtagContext">
+              <span>
+                {duration?.hrs || duration?.mins
+                  ? `${duration.hrs > 0 ? `${duration.hrs}h ` : ""}${duration.mins > 0 ? `${duration.mins}m` : ""}`
+                  : ""}
+              </span>
+            </p>
+
           </div>
         </div>
       </div>

@@ -1,0 +1,29 @@
+.durationPopupContainer{
+    /* border: 1px solid red; */
+    width: 150px;
+    /* background-color: #0F172A; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.durationPopupContainer label{
+    /* border: 1px solid yellow; */
+    width: 100%;
+    border-radius: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 5px 0;
+}
+.durationPopupContainer input:{
+    border: 1px solid rgba(255, 255, 254, 0.226);
+    width: 100%;
+    border-radius: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
