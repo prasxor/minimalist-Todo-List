@@ -4,7 +4,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 76.7%;
+    /* width: 76.7%; */
+    width: 100%;
     border-radius: 18px;
     background-color: #1D283A !important;
     /* background-color:red !important; */
@@ -12,7 +13,7 @@
     color: white;
     flex-direction: row;
     top: 5%;
-    position: absolute;
+    /* position: absolute; */
 }
 
 .DesktopNavbarSubContainer1{
