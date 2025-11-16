@@ -64,3 +64,9 @@
     font-weight: bold;
     font-size: 35px;
 }
+
+.stopwatchToggle{
+    border: 1px solid red;
+    height: 100%;
+    width: 50%;
+}
