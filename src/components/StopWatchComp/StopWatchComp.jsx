@@ -54,26 +54,36 @@ const StopWatchComp = () => {
     const [time, setTime] = useState(0); // ms for stopwatch
     const [duration, setDuration] = useState(60000); // 1min default
     const intervalRef = useRef(null);
+    const [tick, setTick] = useState(0);
+    const [startTime, setStartTime] = useState(null);
+const [elapsed, setElapsed] = useState(0);
 
     useEffect(() => {
-        if (!isRunning) return;
+    if (!isRunning) return;
 
-        intervalRef.current = setInterval(() => {
-            setTime((prev) => {
-                if (mode === "timer") {
-                    if (prev <= 0) {
-                        clearInterval(intervalRef.current);
-                        setIsRunning(false);
-                        return 0;
-                    }
-                    return prev - 10; // countdown
-                }
-                return prev + 10; // stopwatch
-            });
-        }, 10);
+    let start = Date.now();
+    let previous = time;
 
-        return () => clearInterval(intervalRef.current);
-    }, [isRunning, mode]);
+    const loop = setInterval(() => {
+        const now = Date.now();
+        const diff = now - start;
+
+        if (mode === "timer") {
+            const updated = previous - diff;
+            if (updated <= 0) {
+                setTime(0);
+                setIsRunning(false);
+                clearInterval(loop);
+                return;
+            }
+            setTime(updated);
+        } else {
+            setTime(previous + diff);
+        }
+    }, 100); // refresh UI every 100ms
+
+    return () => clearInterval(loop);
+}, [isRunning, mode]);
 
     const reset = () => {
         clearInterval(intervalRef.current);
@@ -85,8 +95,8 @@ const StopWatchComp = () => {
         const total = Math.floor(ms / 1000);
         const m = String(Math.floor(total / 60)).padStart(2, "0");
         const s = String(total % 60).padStart(2, "0");
-        const milli = String(ms % 1000).slice(0, 2).padStart(2, "0");
-        return mode === "stopwatch" ? `${m}:${s}:${milli}` : `${m}:${s}`;
+        // const milli = String(ms % 1000).slice(0, 2).padStart(2, "0");
+        return mode === "stopwatch" ? `${m}:${s}` : `${m}:${s}`;
     };
 
     const progress = mode === "timer" ? (time / duration) * 100 : 100;
@@ -103,7 +113,7 @@ const StopWatchComp = () => {
         <div className="stopWatchCompMainContainer">
             {/* TOP DISPLAY */}
             <div className="StopWatchTopContainer">
-                <CircularProgress value={progress} size="150px" borderRadius="50%">
+                <CircularProgress value={progress + tick + 0} size="150px" borderRadius="50%">
                     <CircularProgressLabel
                         fontSize="32px"
                         fontWeight={600}
@@ -133,19 +143,7 @@ const StopWatchComp = () => {
                 )}
                 </div>
 
-                {/* Toggle */}
-                {/* <div className="stopwatchToggle">
-          <label className="switch">
-            <input
-              type="checkbox"
-              checked={mode === "timer"}
-              onChange={(e) =>
-                setMode(e.target.checked ? "timer" : "stopwatch")
-              }
-            />
-            <span className="slider" />
-          </label>
-        </div> */}
+
 
                 <div className="stopwatchToggle">
                     <div className="toggleContainer">
