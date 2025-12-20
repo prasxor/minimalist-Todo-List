@@ -10,23 +10,16 @@ import { TimePicker } from "../../components/ui/time-picker";
 import { DurationPicker } from '../ui/DurationPicker';
 
 const AddTodo = () => {
-  // Functional States
+
   const [taskText, setTaskText] = useState('');
-  // const [taskDate, setTaskDate] = useState(new Date());
+
   const [taskTime, setTaskTime] = useState('');
 
-  // UI States
+
   const [activeBtn, setActiveBtn] = useState(null);
   const [selectedTags, setSelectedTags] = useState([]);
   const [submissionMessage, setSubmissionMessage] = useState(null);
   const [taskDuration, setTaskDuration] = useState({ hours: 0, minutes: 0 });
-  // Inside AddTodo.jsx
-
-// const [duration, setDuration] = useState({ hrs: 0, mins: 0 });
-// const [showDurationDropdown, setShowDurationDropdown] = useState(false);
-
-
-  // const [todos, setTodos] = useState([]);
 
 
   const btns = [

@@ -1,0 +1,5 @@
+.FullScreenStopWatchMainContainer {
+  height: 100dvh;
+  width: 100dvw;
+  border: 1px solid red;
+}

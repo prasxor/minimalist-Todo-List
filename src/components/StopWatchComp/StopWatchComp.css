@@ -26,7 +26,7 @@
 .StopWatchmiddleContainer{
     height: 20%;
     width: 100%;
-    border: 1px solid green;
+    /* border: 1px solid green; */
     display: flex;
     align-items:center;
     justify-content: center;
@@ -38,7 +38,7 @@
     height: 15%;
     width: 100%;
     min-width: 50px;
-    border: 1px solid red;
+    /* border: 1px solid red; */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -67,7 +67,7 @@
 }
 
 .stopwatchToggle{
-    border: 1px solid red;
+    /* border: 1px solid red; */
     height: 100%;
     width: 50%;
     display: flex;
