@@ -39,6 +39,9 @@ import React, { useState, useEffect, useRef } from "react";
 import "./StopWatchComp.css";
 import { CircularProgress, CircularProgressLabel } from "@chakra-ui/react";
 import StopWatchBtn from "../Atoms/StopWatchBtns/StopWatchBtn";
+import TimerModal from "./TimerModal";
+import restartIcon from "../../assets/RestartBtn.svg";
+import clearIcon from "../../assets/CloseBtn.svg";
 import plusAdd from "../../assets/stopwatchplus.svg"
 import closeBtn from "../../assets/closeIcon.svg"
 import playBtn from "../../assets/playBtnBig.svg";
@@ -118,23 +121,56 @@ const StopWatchComp = () => {
         setTime(mode === "timer" ? duration : 0);
     };
 
+    const clearTimer = () => {
+        clearInterval(intervalRef.current);
+        setIsRunning(false);
+        setTime(0);
+        setDuration(0);
+    };
+
     const formatTime = (ms) => {
         const total = Math.floor(ms / 1000);
-        const m = String(Math.floor(total / 60)).padStart(2, "0");
-        const s = String(total % 60).padStart(2, "0");
-        // const milli = String(ms % 1000).slice(0, 2).padStart(2, "0");
-        return mode === "stopwatch" ? `${m}:${s}` : `${m}:${s}`;
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        const mm = String(m).padStart(2, "0");
+        const ss = String(s).padStart(2, "0");
+        if (h > 0) {
+            const hh = String(h).padStart(2, "0");
+            return `${hh}:${mm}:${ss}`;
+        }
+        return `${mm}:${ss}`;
     };
 
     const progress = mode === "timer" ? (time / duration) * 100 : 100;
 
     const handleAddTime = () => {
+        // fallback quick-add seconds
         const sec = prompt("Enter seconds:");
         if (!sec) return;
         const newDuration = Number(sec) * 1000;
         setDuration(newDuration);
         setTime(newDuration);
     };
+
+    const [showTimerModal, setShowTimerModal] = useState(false);
+
+    const handlePlayPause = () => {
+        if (mode === "timer" && (!time || time <= 0)) {
+            setShowTimerModal(true);
+            return;
+        }
+        setIsRunning(prev => !prev);
+    };
+
+    const handleModalDone = (ms) => {
+        if (!ms || ms <= 0) return;
+        setDuration(ms);
+        setTime(ms);
+        setIsRunning(true);
+    };
+
+    const handleModalClose = () => setShowTimerModal(false);
 
     return (
         <div className="stopWatchCompMainContainer">
@@ -179,7 +215,7 @@ const StopWatchComp = () => {
 
                 {isFullscreen && (
                     <button
-                        onClick={() => setIsRunning(!isRunning)}
+                        onClick={handlePlayPause}
                         style={{
                             position: "absolute",
                             bottom: "40px",
@@ -199,15 +235,24 @@ const StopWatchComp = () => {
                         <img src={isRunning ? pauseBtn : playBtn} alt="play-pause" style={{ width: "48px", height: "48px" }} />
                     </button>
                 )}
+
+                <TimerModal isOpen={showTimerModal} onClose={handleModalClose} onDone={handleModalDone} />
             </div>
 
             {/* MIDDLE ACTION BUTTONS */}
             <div className="StopWatchmiddleContainer">
-                <StopWatchBtn img={closeBtn} color="darkred" onClick={reset} />
+                <StopWatchBtn img={mode === "timer" && !isRunning ? clearIcon : restartIcon} color="darkred" onClick={() => {
+                    // If timer mode and currently paused, clear the timer. Otherwise perform reset behavior.
+                    if (mode === "timer" && !isRunning) {
+                        clearTimer();
+                    } else {
+                        reset();
+                    }
+                }} />
                 <StopWatchBtn
                     img={isRunning ? pauseBtn : playBtn}
                     color="purple"
-                    onClick={() => setIsRunning(!isRunning)}
+                    onClick={handlePlayPause}
                 />
             </div>
 
