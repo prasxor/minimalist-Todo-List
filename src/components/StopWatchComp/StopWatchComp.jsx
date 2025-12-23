@@ -56,7 +56,31 @@ const StopWatchComp = () => {
     const intervalRef = useRef(null);
     const [tick, setTick] = useState(0);
     const [startTime, setStartTime] = useState(null);
-const [elapsed, setElapsed] = useState(0);
+    const [elapsed, setElapsed] = useState(0);
+    const topRef = useRef(null);
+    const [isFullscreen, setIsFullscreen] = useState(false);
+
+    const toggleFullscreen = async () => {
+        try {
+            const doc = document;
+            const isFs = doc.fullscreenElement || doc.webkitFullscreenElement || null;
+
+            if (isFs) {
+                if (doc.exitFullscreen) await doc.exitFullscreen();
+                else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+                setIsFullscreen(false);
+                return;
+            }
+
+            const el = topRef.current;
+            if (!el) return;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+            setIsFullscreen(true);
+        } catch (e) {
+            console.warn("Fullscreen toggle failed", e);
+        }
+    };
 
     useEffect(() => {
     if (!isRunning) return;
@@ -112,7 +136,32 @@ const [elapsed, setElapsed] = useState(0);
     return (
         <div className="stopWatchCompMainContainer">
             {/* TOP DISPLAY */}
-            <div className="StopWatchTopContainer">
+            <div className="StopWatchTopContainer" ref={topRef} style={isFullscreen ? {transform: "scale(3)", position: "relative"} : {}}>
+                {isFullscreen && (
+                    <button
+                        className="minimizeBtn"
+                        onClick={toggleFullscreen}
+                        style={{
+                            position: "absolute",
+                            top: "20px",
+                            right: "20px",
+                            zIndex: 1000,
+                            background: "#8B5CF6",
+                            color: "white",
+                            border: "none",
+                            borderRadius: "50%",
+                            width: "40px",
+                            height: "40px",
+                            fontSize: "20px",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    >
+                        −
+                    </button>
+                )}
                 <CircularProgress value={progress + tick + 0} size="150px" borderRadius="50%">
                     <CircularProgressLabel
                         fontSize="32px"
@@ -143,8 +192,6 @@ const [elapsed, setElapsed] = useState(0);
                 )}
                 </div>
 
-
-
                 <div className="stopwatchToggle">
                     <div className="toggleContainer">
                         <div
@@ -165,7 +212,7 @@ const [elapsed, setElapsed] = useState(0);
                     </div>
                 </div>
 
-                <button className="fullscreenBtn">
+                <button className="fullscreenBtn" onClick={toggleFullscreen}>
                     <img src={expandBtn} alt="expand" />
                 </button>
             </div>
