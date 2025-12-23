@@ -81,6 +81,9 @@ const StopWatchComp = () => {
             console.warn("Fullscreen toggle failed", e);
         }
     };
+    const circleSize = isFullscreen ? "600px" : "150px";
+    const labelFont = isFullscreen ? "128px" : "32px";
+    const thickness = "4px";
 
     useEffect(() => {
     if (!isRunning) return;
@@ -136,7 +139,7 @@ const StopWatchComp = () => {
     return (
         <div className="stopWatchCompMainContainer">
             {/* TOP DISPLAY */}
-            <div className="StopWatchTopContainer" ref={topRef} style={isFullscreen ? {transform: "scale(3)", position: "relative"} : {}}>
+            <div className="StopWatchTopContainer" ref={topRef} style={isFullscreen ? {position: "relative"} : {}}>
                 {isFullscreen && (
                     <button
                         className="minimizeBtn"
@@ -162,9 +165,10 @@ const StopWatchComp = () => {
                         −
                     </button>
                 )}
-                <CircularProgress value={progress + tick + 0} size="150px" borderRadius="50%">
+
+                <CircularProgress value={progress + tick + 0} size={circleSize} thickness={thickness} capIsRound borderRadius="50%">
                     <CircularProgressLabel
-                        fontSize="32px"
+                        fontSize={labelFont}
                         fontWeight={600}
                         fontFamily="Inter"
                         color="white"
@@ -172,6 +176,29 @@ const StopWatchComp = () => {
                         {formatTime(time)}
                     </CircularProgressLabel>
                 </CircularProgress>
+
+                {isFullscreen && (
+                    <button
+                        onClick={() => setIsRunning(!isRunning)}
+                        style={{
+                            position: "absolute",
+                            bottom: "40px",
+                            left: "50%",
+                            transform: "translateX(-50%)",
+                            zIndex: 1000,
+                            background: "rgba(0,0,0,0.4)",
+                            border: "none",
+                            borderRadius: "12px",
+                            padding: "18px",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    >
+                        <img src={isRunning ? pauseBtn : playBtn} alt="play-pause" style={{ width: "48px", height: "48px" }} />
+                    </button>
+                )}
             </div>
 
             {/* MIDDLE ACTION BUTTONS */}
