@@ -43,7 +43,7 @@ import TimerModal from "./TimerModal";
 import restartIcon from "../../assets/RestartBtn.svg";
 import clearIcon from "../../assets/CloseBtn.svg";
 import plusAdd from "../../assets/stopwatchplus.svg"
-import closeBtn from "../../assets/closeIcon.svg"
+// import closeBtn from "../../assets/closeIcon.svg"
 import playBtn from "../../assets/playBtnBig.svg";
 import pauseBtn from "../../assets/pause.svg";
 import expandBtn from "../../assets/fullscren.svg";
@@ -53,15 +53,30 @@ import TimerIcon from "../../assets/TimerIcon.svg";
 
 const StopWatchComp = () => {
     const [mode, setMode] = useState("stopwatch"); // stopwatch | timer
-    const [isRunning, setIsRunning] = useState(false);
-    const [time, setTime] = useState(0); // ms for stopwatch
-    const [duration, setDuration] = useState(60000); // 1min default
+    
+    // Stopwatch state
+    const [stopwatchTime, setStopwatchTime] = useState(0);
+    const [stopwatchRunning, setStopwatchRunning] = useState(false);
+    
+    // Timer state
+    const [timerDuration, setTimerDuration] = useState(60000); // 1min default
+    const [timerRemaining, setTimerRemaining] = useState(0);
+    const [timerRunning, setTimerRunning] = useState(false);
+    
+    // UI state
     const intervalRef = useRef(null);
     const [tick, setTick] = useState(0);
     const [startTime, setStartTime] = useState(null);
     const [elapsed, setElapsed] = useState(0);
     const topRef = useRef(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [showTimerModal, setShowTimerModal] = useState(false);
+    const [showNotification, setShowNotification] = useState(false);
+    
+    // Convenience getters
+    const isRunning = mode === "stopwatch" ? stopwatchRunning : timerRunning;
+    const time = mode === "stopwatch" ? stopwatchTime : timerRemaining;
+    const duration = timerDuration;
 
     const toggleFullscreen = async () => {
         try {
@@ -88,44 +103,65 @@ const StopWatchComp = () => {
     const labelFont = isFullscreen ? "128px" : "32px";
     const thickness = "4px";
 
+    // Stopwatch timer - runs independently
     useEffect(() => {
-    if (!isRunning) return;
+        if (!stopwatchRunning) return;
 
-    let start = Date.now();
-    let previous = time;
+        let start = Date.now();
+        let previousTime = stopwatchTime;
 
-    const loop = setInterval(() => {
-        const now = Date.now();
-        const diff = now - start;
+        const loop = setInterval(() => {
+            const now = Date.now();
+            const diff = now - start;
+            setStopwatchTime(previousTime + diff);
+        }, 100);
 
-        if (mode === "timer") {
-            const updated = previous - diff;
+        return () => clearInterval(loop);
+    }, [stopwatchRunning, stopwatchTime]);
+
+    // Timer countdown - runs independently
+    useEffect(() => {
+        if (!timerRunning) return;
+
+        let start = Date.now();
+        let previousTime = timerRemaining;
+
+        const loop = setInterval(() => {
+            const now = Date.now();
+            const diff = now - start;
+            const updated = previousTime - diff;
+
             if (updated <= 0) {
-                setTime(0);
-                setIsRunning(false);
+                setTimerRemaining(0);
+                setTimerRunning(false);
+                setShowNotification(true);
+                // Auto-dismiss notification after 5 seconds
+                setTimeout(() => setShowNotification(false), 5000);
                 clearInterval(loop);
                 return;
             }
-            setTime(updated);
-        } else {
-            setTime(previous + diff);
-        }
-    }, 100); // refresh UI every 100ms
+            setTimerRemaining(updated);
+        }, 100);
 
-    return () => clearInterval(loop);
-}, [isRunning, mode]);
+        return () => clearInterval(loop);
+    }, [timerRunning, timerRemaining]);
 
     const reset = () => {
         clearInterval(intervalRef.current);
-        setIsRunning(false);
-        setTime(mode === "timer" ? duration : 0);
+        if (mode === "timer") {
+            setTimerRunning(false);
+            setTimerRemaining(timerDuration);
+        } else {
+            setStopwatchRunning(false);
+            setStopwatchTime(0);
+        }
     };
 
     const clearTimer = () => {
         clearInterval(intervalRef.current);
-        setIsRunning(false);
-        setTime(0);
-        setDuration(0);
+        setTimerRunning(false);
+        setTimerRemaining(0);
+        setTimerDuration(0);
     };
 
     const formatTime = (ms) => {
@@ -149,25 +185,27 @@ const StopWatchComp = () => {
         const sec = prompt("Enter seconds:");
         if (!sec) return;
         const newDuration = Number(sec) * 1000;
-        setDuration(newDuration);
-        setTime(newDuration);
+        setTimerDuration(newDuration);
+        setTimerRemaining(newDuration);
     };
 
-    const [showTimerModal, setShowTimerModal] = useState(false);
-
     const handlePlayPause = () => {
-        if (mode === "timer" && (!time || time <= 0)) {
+        if (mode === "timer" && (!timerRemaining || timerRemaining <= 0)) {
             setShowTimerModal(true);
             return;
         }
-        setIsRunning(prev => !prev);
+        if (mode === "stopwatch") {
+            setStopwatchRunning(prev => !prev);
+        } else {
+            setTimerRunning(prev => !prev);
+        }
     };
 
     const handleModalDone = (ms) => {
         if (!ms || ms <= 0) return;
-        setDuration(ms);
-        setTime(ms);
-        setIsRunning(true);
+        setTimerDuration(ms);
+        setTimerRemaining(ms);
+        setTimerRunning(true);
     };
 
     const handleModalClose = () => setShowTimerModal(false);
@@ -259,9 +297,9 @@ const StopWatchComp = () => {
             {/* BOTTOM OPTIONS */}
             <div className="StopWatchbottomContainer">
                 <div className="addTimeBtn">
-                {mode === "timer" && (
+                {/* {mode === "timer" && (
                     <button onClick={handleAddTime} className="addTimeBtn"><img src={plusAdd} alt="add timer" /></button>
-                )}
+                )} */}
                 </div>
 
                 <div className="stopwatchToggle">
@@ -288,6 +326,23 @@ const StopWatchComp = () => {
                     <img src={expandBtn} alt="expand" />
                 </button>
             </div>
+
+            {/* macOS-style Notification */}
+            {showNotification && (
+                <div className="macos-notification">
+                    <div className="notification-icon">⏱️</div>
+                    <div className="notification-content">
+                        <div className="notification-title">Timer Finished</div>
+                        <div className="notification-message">Your countdown has completed</div>
+                    </div>
+                    <button 
+                        className="notification-close" 
+                        onClick={() => setShowNotification(false)}
+                    >
+                        ✕
+                    </button>
+                </div>
+            )}
         </div>
     );
 };
