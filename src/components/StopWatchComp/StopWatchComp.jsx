@@ -72,6 +72,40 @@ const StopWatchComp = () => {
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [showTimerModal, setShowTimerModal] = useState(false);
     const [showNotification, setShowNotification] = useState(false);
+    const [notificationTime, setNotificationTime] = useState("");
+
+    
+    const playNotificationSound = () => {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+
+            const beep = (freq, startOffset, duration) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(freq, now + startOffset);
+                g.gain.setValueAtTime(0.0001, now + startOffset);
+                g.gain.exponentialRampToValueAtTime(0.18, now + startOffset + 0.01);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration - 0.02);
+                o.connect(g);
+                g.connect(ctx.destination);
+                o.start(now + startOffset);
+                o.stop(now + startOffset + duration);
+            };
+
+
+            beep(1000, 0, 0.12); 
+            beep(780, 0.18, 0.12); 
+          
+            setTimeout(() => {
+                try { ctx.close(); } catch (e) {}
+            }, 600);
+        } catch (e) {
+            console.warn('Notification sound failed', e);
+        }
+    };
     
     // Convenience getters
     const isRunning = mode === "stopwatch" ? stopwatchRunning : timerRunning;
@@ -134,7 +168,11 @@ const StopWatchComp = () => {
             if (updated <= 0) {
                 setTimerRemaining(0);
                 setTimerRunning(false);
+                const nowStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                setNotificationTime(nowStr);
                 setShowNotification(true);
+                // play a short alert sound
+                try { playNotificationSound(); } catch (e) { console.warn(e); }
                 // Auto-dismiss notification after 5 seconds
                 setTimeout(() => setShowNotification(false), 5000);
                 clearInterval(loop);
@@ -275,6 +313,27 @@ const StopWatchComp = () => {
                 )}
 
                 <TimerModal isOpen={showTimerModal} onClose={handleModalClose} onDone={handleModalDone} />
+
+                {/* macOS-style Notification (placed inside fullscreen container so it shows in fullscreen) */}
+                {showNotification && (
+                    <div className="macos-notification">
+                        <div className="notification-left">
+                            <img src={StopWatchIcon} alt="app" className="notification-app-icon" />
+                        </div>
+                        <div className="notification-content">
+                            <div className="notification-title">Timer Hit Zero</div>
+                            <div className="notification-message">What’s next on your list?</div>
+                        </div>
+                        <div className="notification-time">{notificationTime}</div>
+                        <button 
+                            className="notification-close" 
+                            onClick={() => setShowNotification(false)}
+                            aria-label="close"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                )}
             </div>
 
             {/* MIDDLE ACTION BUTTONS */}
@@ -327,22 +386,7 @@ const StopWatchComp = () => {
                 </button>
             </div>
 
-            {/* macOS-style Notification */}
-            {showNotification && (
-                <div className="macos-notification">
-                    <div className="notification-icon">⏱️</div>
-                    <div className="notification-content">
-                        <div className="notification-title">Timer Finished</div>
-                        <div className="notification-message">Your countdown has completed</div>
-                    </div>
-                    <button 
-                        className="notification-close" 
-                        onClick={() => setShowNotification(false)}
-                    >
-                        ✕
-                    </button>
-                </div>
-            )}
+            {/* duplicate notification removed (rendered inside `StopWatchTopContainer`) */}
         </div>
     );
 };

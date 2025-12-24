@@ -289,3 +289,77 @@ input:checked + .slider:before {
 .notification-close:hover {
     color: #ffffff;
 }
+
+/* Updated macOS pill style */
+.macos-notification {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  background: rgba(24, 26, 29, 0.6);
+  backdrop-filter: blur(12px) saturate(120%);
+  border-radius: 28px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  min-width: 360px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.06);
+  animation: slideInRight 0.36s cubic-bezier(.22,.9,.25,1);
+  z-index: 9999;
+}
+
+.macos-notification .notification-left {
+  flex-shrink: 0;
+}
+
+.notification-app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2b6cb0 0%, #805ad5 100%);
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.macos-notification .notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.macos-notification .notification-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.macos-notification .notification-message {
+  font-size: 13px;
+  color: #d1d5db;
+  margin-top: 2px;
+}
+
+.macos-notification .notification-time {
+  position: absolute;
+  top: 8px;
+  right: 46px;
+  font-size: 12px;
+  color: #c0c4c8;
+}
+
+.macos-notification .notification-close {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 10px;
+  margin-left: 8px;
+}
+
+@media (max-width: 420px) {
+  .macos-notification { right: 12px; left: 12px; min-width: auto; max-width: calc(100% - 24px); }
+  .notification-time { right: 36px; }
+}
