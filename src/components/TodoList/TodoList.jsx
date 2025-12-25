@@ -4,11 +4,13 @@ import React, { useEffect, useState } from 'react';
 import "./TodoList.css";
 import { HiDotsVertical } from "react-icons/hi";
 import TodoListMainContainer from '../Atoms/TodoListDetails/TodoListMainContainer/TodoListMainContainer';
+import { playNotificationSound } from "../../lib/utils";
 
 const TodoList = () => {
   const [todos, setTodos] = useState([]);
   const [sortType, setSortType] = useState("default");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
 
 
   useEffect(() => {
@@ -27,6 +29,55 @@ const TodoList = () => {
       window.removeEventListener("storage", loadTodos);
     };
   }, []);
+
+
+  // Check for task notifications every minute
+  useEffect(() => {
+    const checkTaskTimes = () => {
+      const now = new Date();
+      const currentHour = String(now.getHours()).padStart(2, "0");
+      const currentMinute = String(now.getMinutes()).padStart(2, "0");
+      const currentTime24 = `${currentHour}:${currentMinute}`;
+
+      todos.forEach((todo) => {
+        if (todo.time && !todo.completed) {
+          const todoTime24 = convertTo24Hour(todo.time);
+          
+          // Check if current time matches task time
+          if (todoTime24 === currentTime24) {
+            // Check if we've already shown this notification
+            const notificationKey = `${todo.id}-${todo.time}`;
+            if (!notifications.some((n) => n.key === notificationKey)) {
+              // Create new notification
+              const newNotification = {
+                key: notificationKey,
+                id: todo.id,
+                title: todo.task,
+                time: todo.time,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              };
+              
+              // include description (if available) or scheduled time
+              newNotification.description = todo.description || `Scheduled at ${todo.time || ''}`;
+              setNotifications((prev) => [...prev, newNotification]);
+
+              // play shared notification sound
+              try { playNotificationSound(); } catch (e) { /* ignore */ }
+
+              // Auto-dismiss notification after 5 seconds
+              setTimeout(() => {
+                setNotifications((prev) => prev.filter((n) => n.key !== notificationKey));
+              }, 10000);
+            }
+          }
+        }
+      });
+    };
+
+    // Check every 30 seconds for task times
+    const interval = setInterval(checkTaskTimes, 60000);
+    return () => clearInterval(interval);
+  }, [todos]);
 
 
   const getSortedTodos = () => {
@@ -76,7 +127,6 @@ const TodoList = () => {
   };
 
   const handlePlayTodo = (duration) => {
-    // Dispatch event to open stopwatch with duration
     window.dispatchEvent(
       new CustomEvent("startStopwatch", {
         detail: { duration },
@@ -95,6 +145,29 @@ const TodoList = () => {
 
   return (
     <div className='TodoListMainContainer' style={{ overflowY: "auto", maxHeight: "400px" }}>
+      {/* iOS-style Notification Display */}
+      {notifications.length > 0 && (
+        <div className="todo-notifications-container">
+          {notifications.map((notification) => (
+            <div key={notification.key} className="ios-notification">
+              <div className="ios-notification-icon">{notification.time}</div>
+              <div className="ios-notification-content">
+                <div className="ios-notification-title">{notification.title}</div>
+                <div className="ios-notification-desc">{notification.description}</div>
+              </div>
+              <button
+                className="ios-notification-close"
+                onClick={() => {
+                  setNotifications((prev) => prev.filter((n) => n.key !== notification.key));
+                }}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="upperContainer">
         <div className="upperCotainerLeft">
           <h2>Your Tasks</h2>

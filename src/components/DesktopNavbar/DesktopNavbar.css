@@ -25,6 +25,7 @@
     width: 20%;
     border-top-left-radius: 18px;
     border-bottom-left-radius: 18px;
+    /* background-color: white; */
     
 }
 
@@ -60,4 +61,12 @@ flex-direction: column;
 .DesktopNavbarSubContainer3 img{
     /* border: 1px solid red; */
     height: 50%;
+}
+
+.mainlogoImg{
+    /* border: 1px solid white; */
+    height: 50%;
+    width: 100%;
+    object-fit: contain;
+    /* background-color: ; */
 }

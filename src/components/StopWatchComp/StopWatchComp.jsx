@@ -49,6 +49,7 @@ import pauseBtn from "../../assets/pause.svg";
 import expandBtn from "../../assets/fullscren.svg";
 import StopWatchIcon from "../../assets/stopwatchIcon.svg";
 import TimerIcon from "../../assets/TimerIcon.svg";
+import { playNotificationSound } from "../../lib/utils";
 
 
 const StopWatchComp = () => {
@@ -102,36 +103,7 @@ const StopWatchComp = () => {
     }, []);
 
     
-    const playNotificationSound = () => {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            const ctx = new AudioCtx();
-            const now = ctx.currentTime;
-
-            const beep = (freq, startOffset, duration) => {
-                const o = ctx.createOscillator();
-                const g = ctx.createGain();
-                o.type = 'sine';
-                o.frequency.setValueAtTime(freq, now + startOffset);
-                g.gain.setValueAtTime(0.0001, now + startOffset);
-                g.gain.exponentialRampToValueAtTime(0.18, now + startOffset + 0.01);
-                g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration - 0.02);
-                o.connect(g);
-                g.connect(ctx.destination);
-                o.start(now + startOffset);
-                o.stop(now + startOffset + duration);
-            };
-
-
-            beep(1000, 0, 0.12); 
-            beep(780, 0.18, 0.12); 
-            setTimeout(() => {
-                try { ctx.close(); } catch (e) {}
-            }, 600);
-        } catch (e) {
-            console.warn('Notification sound failed', e);
-        }
-    };
+    // playNotificationSound imported from lib/utils
     
     // Convenience getters
     const isRunning = mode === "stopwatch" ? stopwatchRunning : timerRunning;
