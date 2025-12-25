@@ -59,6 +59,40 @@ const TodoList = () => {
 
   const sortedTodos = getSortedTodos();
 
+  const handleDeleteTodo = (todoId) => {
+    const updatedTodos = todos.filter((todo) => todo.id !== todoId);
+    setTodos(updatedTodos);
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    window.dispatchEvent(new Event("todosUpdated"));
+  };
+
+  const handleRestartTodo = (todoId) => {
+    const updatedTodos = todos.map((todo) =>
+      todo.id === todoId ? { ...todo, completed: false } : todo
+    );
+    setTodos(updatedTodos);
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    window.dispatchEvent(new Event("todosUpdated"));
+  };
+
+  const handlePlayTodo = (duration) => {
+    // Dispatch event to open stopwatch with duration
+    window.dispatchEvent(
+      new CustomEvent("startStopwatch", {
+        detail: { duration },
+      })
+    );
+  };
+
+  const handleCompleteTodo = (todoId, isCompleted) => {
+    const updatedTodos = todos.map((todo) =>
+      todo.id === todoId ? { ...todo, completed: isCompleted } : todo
+    );
+    setTodos(updatedTodos);
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    window.dispatchEvent(new Event("todosUpdated"));
+  };
+
   return (
     <div className='TodoListMainContainer' style={{ overflowY: "auto", maxHeight: "400px" }}>
       <div className="upperContainer">
@@ -144,6 +178,10 @@ const TodoList = () => {
                 time={todo.time}
                 tags={todo.tags}
                 duration={todo.duration}
+                onPlay={handlePlayTodo}
+                onRestart={() => handleRestartTodo(todo.id)}
+                onDelete={() => handleDeleteTodo(todo.id)}
+                onComplete={(isCompleted) => handleCompleteTodo(todo.id, isCompleted)}
               />
             );
           })

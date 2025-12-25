@@ -74,6 +74,33 @@ const StopWatchComp = () => {
     const [showNotification, setShowNotification] = useState(false);
     const [notificationTime, setNotificationTime] = useState("");
 
+    // Listen for startStopwatch event from todo items
+    useEffect(() => {
+        const handleStartStopwatch = (event) => {
+            const { duration } = event.detail;
+            if (duration && (duration.hours > 0 || duration.minutes > 0)) {
+                const ms = (duration.hours * 3600 + duration.minutes * 60) * 1000;
+                setMode("timer");
+                setTimerDuration(ms);
+                setTimerRemaining(ms);
+                setTimerRunning(true);
+            }
+        };
+
+        const handlePauseTimer = () => {
+            setTimerRunning(false);
+            window.dispatchEvent(new Event("timerStopped"));
+        };
+
+        window.addEventListener("startStopwatch", handleStartStopwatch);
+        window.addEventListener("pauseTimer", handlePauseTimer);
+
+        return () => {
+            window.removeEventListener("startStopwatch", handleStartStopwatch);
+            window.removeEventListener("pauseTimer", handlePauseTimer);
+        };
+    }, []);
+
     
     const playNotificationSound = () => {
         try {
@@ -98,7 +125,6 @@ const StopWatchComp = () => {
 
             beep(1000, 0, 0.12); 
             beep(780, 0.18, 0.12); 
-          
             setTimeout(() => {
                 try { ctx.close(); } catch (e) {}
             }, 600);
@@ -134,7 +160,7 @@ const StopWatchComp = () => {
         }
     };
     const circleSize = isFullscreen ? "600px" : "150px";
-    const labelFont = isFullscreen ? "128px" : "32px";
+    const labelFont = isFullscreen ? "85px" : "21px";
     const thickness = "4px";
 
     // Stopwatch timer - runs independently
