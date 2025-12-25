@@ -21,7 +21,7 @@ const DesktopNavbar = () => {
         </div>
       </div>
       <div className="DesktopNavbarSubContainer3">
-        <img src={ThemeToggleIcon} alt="" />
+        {/* <img src={ThemeToggleIcon} alt="" /> */}
       </div>
     </nav>
   )

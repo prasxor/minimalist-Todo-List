@@ -82,7 +82,6 @@ const TodoList = () => {
 
   const getSortedTodos = () => {
     const sorted = [...todos];
-
     if (sortType === "priority") {
       const priorityOrder = { High: 1, Medium: 2, Low: 3 };
       sorted.sort((a, b) => (priorityOrder[a.priority] || 4) - (priorityOrder[b.priority] || 4));
@@ -94,6 +93,11 @@ const TodoList = () => {
         const timeB = b.time ? convertTo24Hour(b.time) : "23:59";
         return timeA.localeCompare(timeB);
       });
+    }
+
+    // Default: show newest todos on top (by id timestamp descending)
+    if (sortType === "default") {
+      sorted.sort((a, b) => (b.id || 0) - (a.id || 0));
     }
 
     return sorted;
