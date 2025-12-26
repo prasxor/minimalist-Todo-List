@@ -5,6 +5,7 @@ import "./TodoList.css";
 import { HiDotsVertical } from "react-icons/hi";
 import TodoListMainContainer from '../Atoms/TodoListDetails/TodoListMainContainer/TodoListMainContainer';
 import { playNotificationSound } from "../../lib/utils";
+import StopWatchIcon from "../../assets/stopwatchIcon.svg";
 
 const TodoList = () => {
   const [todos, setTodos] = useState([]);
@@ -19,7 +20,7 @@ const TodoList = () => {
       setTodos(storedTodos);
     };
 
-    loadTodos(); 
+    loadTodos();
 
     window.addEventListener("todosUpdated", loadTodos);
     window.addEventListener("storage", loadTodos);
@@ -42,7 +43,7 @@ const TodoList = () => {
       todos.forEach((todo) => {
         if (todo.time && !todo.completed) {
           const todoTime24 = convertTo24Hour(todo.time);
-          
+
           // Check if current time matches task time
           if (todoTime24 === currentTime24) {
             // Check if we've already shown this notification
@@ -56,7 +57,7 @@ const TodoList = () => {
                 time: todo.time,
                 timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               };
-              
+
               // include description (if available) or scheduled time
               newNotification.description = todo.description || `Scheduled at ${todo.time || ''}`;
               setNotifications((prev) => [...prev, newNotification]);
@@ -153,14 +154,16 @@ const TodoList = () => {
       {notifications.length > 0 && (
         <div className="todo-notifications-container">
           {notifications.map((notification) => (
-            <div key={notification.key} className="ios-notification">
-              <div className="ios-notification-icon">{notification.time}</div>
-              <div className="ios-notification-content">
-                <div className="ios-notification-title">{notification.title}</div>
-                <div className="ios-notification-desc">{notification.description}</div>
+            <div key={notification.key} className="macos-notification">
+              <div className="notification-left">
+                <img src={StopWatchIcon} alt="app" className="notification-app-icon" />
+                </div>
+              <div className="notification-content">
+                <div className="notification-title">{notification.title}</div>
+                <div className="notification-message">{notification.description}</div>
               </div>
               <button
-                className="ios-notification-close"
+                className="notification-close"
                 onClick={() => {
                   setNotifications((prev) => prev.filter((n) => n.key !== notification.key));
                 }}
