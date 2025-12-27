@@ -1,38 +1,3 @@
-// import React from 'react'
-// import "./StopWatchComp.css"
-// import Pause from "../../assets/pause.svg"
-// import stopwatchPlus from "../../assets/stopwatchPlus.svg"
-// import FullScreen from "../../assets/Fullscren.svg"
-// import closeIcon from "../../assets/closeIcon.svg"
-// import StopWatchBtn from '../Atoms/StopWatchBtns/StopWatchBtn'
-// import StopWatchTimer from '../StopWatchTimer/StopWatchTimer'
-// import { Switch } from "@/components/ui/switch";
-
-
-// const StopWatchComp = () => {
-//     return (
-//         <div className='stopWatchCompMainContainer'><div className="StopWatchTopContainer">
-//             <StopWatchTimer />
-//         </div>
-//             <div className="StopWatchmiddleContainer">
-//                 <StopWatchBtn img={closeIcon} color={'darkred'} />
-//                 <StopWatchBtn img={Pause} color={'purple'} />
-//             </div>
-//             <div className="StopWatchbottomContainer">
-//                 <img src={stopwatchPlus} alt="" />
-//                 <div className='stopwatchToggle'>
-
-//                 <Switch size="small">
-//                     <Switch.Control label="Option 1" value="opt1" />
-//                     <Switch.Control label="Option 2" value="opt2" defaultChecked />
-//                 </Switch>
-//                 </div>
-//                 <img src={FullScreen} alt="" />
-//             </div></div>
-//     )
-// }
-
-// export default StopWatchComp
 
 
 import React, { useState, useEffect, useRef } from "react";
@@ -42,7 +7,7 @@ import StopWatchBtn from "../Atoms/StopWatchBtns/StopWatchBtn";
 import TimerModal from "./TimerModal";
 import restartIcon from "../../assets/RestartBtn.svg";
 import clearIcon from "../../assets/CloseBtn.svg";
-import plusAdd from "../../assets/stopwatchplus.svg"
+// import plusAdd from "../../assets/stopwatchplus.svg"
 // import closeBtn from "../../assets/closeIcon.svg"
 import playBtn from "../../assets/playBtnBig.svg";
 import pauseBtn from "../../assets/pause.svg";
@@ -53,9 +18,8 @@ import { playNotificationSound } from "../../lib/utils";
 
 
 const StopWatchComp = () => {
-    const [mode, setMode] = useState("stopwatch"); // stopwatch | timer
-    
-    // Stopwatch state
+    const [mode, setMode] = useState("stopwatch");
+
     const [stopwatchTime, setStopwatchTime] = useState(0);
     const [stopwatchRunning, setStopwatchRunning] = useState(false);
     
@@ -63,12 +27,11 @@ const StopWatchComp = () => {
     const [timerDuration, setTimerDuration] = useState(60000); // 1min default
     const [timerRemaining, setTimerRemaining] = useState(0);
     const [timerRunning, setTimerRunning] = useState(false);
+    const [activeTodoId, setActiveTodoId] = useState(null);
     
     // UI state
     const intervalRef = useRef(null);
-    const [tick, setTick] = useState(0);
-    const [startTime, setStartTime] = useState(null);
-    const [elapsed, setElapsed] = useState(0);
+    const [tick, _setTick] = useState(0);
     const topRef = useRef(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [showTimerModal, setShowTimerModal] = useState(false);
@@ -78,9 +41,11 @@ const StopWatchComp = () => {
     // Listen for startStopwatch event from todo items
     useEffect(() => {
         const handleStartStopwatch = (event) => {
-            const { duration } = event.detail;
+            const { id, duration } = event.detail || {};
+            if (!id) return; // require an id to scope the timer
             if (duration && (duration.hours > 0 || duration.minutes > 0)) {
                 const ms = (duration.hours * 3600 + duration.minutes * 60) * 1000;
+                setActiveTodoId(id);
                 setMode("timer");
                 setTimerDuration(ms);
                 setTimerRemaining(ms);
@@ -88,9 +53,14 @@ const StopWatchComp = () => {
             }
         };
 
-        const handlePauseTimer = () => {
-            setTimerRunning(false);
-            window.dispatchEvent(new Event("timerStopped"));
+        const handlePauseTimer = (event) => {
+            const pausedId = event?.detail?.id;
+            if (!pausedId) return;
+            // only pause if the event targets the currently active todo
+            if (pausedId === activeTodoId) {
+                setTimerRunning(false);
+                window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
+            }
         };
 
         window.addEventListener("startStopwatch", handleStartStopwatch);
@@ -100,7 +70,7 @@ const StopWatchComp = () => {
             window.removeEventListener("startStopwatch", handleStartStopwatch);
             window.removeEventListener("pauseTimer", handlePauseTimer);
         };
-    }, []);
+    }, [activeTodoId]);
 
     
     // playNotificationSound imported from lib/utils
@@ -166,6 +136,8 @@ const StopWatchComp = () => {
             if (updated <= 0) {
                 setTimerRemaining(0);
                 setTimerRunning(false);
+                // notify only the active item
+                if (activeTodoId) window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
                 const nowStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
                 setNotificationTime(nowStr);
                 setShowNotification(true);
@@ -180,7 +152,7 @@ const StopWatchComp = () => {
         }, 100);
 
         return () => clearInterval(loop);
-    }, [timerRunning, timerRemaining]);
+    }, [timerRunning, timerRemaining, activeTodoId]);
 
     const reset = () => {
         clearInterval(intervalRef.current);
@@ -216,7 +188,7 @@ const StopWatchComp = () => {
 
     const progress = mode === "timer" ? (time / duration) * 100 : 100;
 
-    const handleAddTime = () => {
+    const _handleAddTime = () => {
         // fallback quick-add seconds
         const sec = prompt("Enter seconds:");
         if (!sec) return;
@@ -233,7 +205,13 @@ const StopWatchComp = () => {
         if (mode === "stopwatch") {
             setStopwatchRunning(prev => !prev);
         } else {
-            setTimerRunning(prev => !prev);
+            // Toggle timer; if we're pausing, notify the active item
+            if (timerRunning) {
+                setTimerRunning(false);
+                if (activeTodoId) window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
+            } else {
+                setTimerRunning(true);
+            }
         }
     };
 
@@ -351,12 +329,8 @@ const StopWatchComp = () => {
                 />
             </div>
 
-            {/* BOTTOM OPTIONS */}
             <div className="StopWatchbottomContainer">
                 <div className="addTimeBtn">
-                {/* {mode === "timer" && (
-                    <button onClick={handleAddTime} className="addTimeBtn"><img src={plusAdd} alt="add timer" /></button>
-                )} */}
                 </div>
 
                 <div className="stopwatchToggle">

@@ -63,7 +63,7 @@ const TodoList = () => {
               setNotifications((prev) => [...prev, newNotification]);
 
               // play shared notification sound
-              try { playNotificationSound(); } catch (e) { /* ignore */ }
+              try { playNotificationSound(); } catch { /* ignore */ }
 
               // Auto-dismiss notification after 5 seconds
               setTimeout(() => {
@@ -78,7 +78,7 @@ const TodoList = () => {
     // Check every 30 seconds for task times
     const interval = setInterval(checkTaskTimes, 60000);
     return () => clearInterval(interval);
-  }, [todos]);
+  }, [todos, notifications]);
 
 
   const getSortedTodos = () => {
@@ -131,10 +131,10 @@ const TodoList = () => {
     window.dispatchEvent(new Event("todosUpdated"));
   };
 
-  const handlePlayTodo = (duration) => {
+  const handlePlayTodo = (id, duration) => {
     window.dispatchEvent(
       new CustomEvent("startStopwatch", {
-        detail: { duration },
+        detail: { id, duration },
       })
     );
   };
@@ -250,19 +250,19 @@ const TodoList = () => {
 
             return (
               <TodoListMainContainer
-                key={todo.id}
-                importantTagColor={color}
-                id={`cbx-${todo.id}`}
-                title={todo.task}
-                date={todo.date}
-                time={todo.time}
-                tags={todo.tags}
-                duration={todo.duration}
-                onPlay={handlePlayTodo}
-                onRestart={() => handleRestartTodo(todo.id)}
-                onDelete={() => handleDeleteTodo(todo.id)}
-                onComplete={(isCompleted) => handleCompleteTodo(todo.id, isCompleted)}
-              />
+                  key={todo.id}
+                  importantTagColor={color}
+                  id={todo.id}
+                  title={todo.task}
+                  date={todo.date}
+                  time={todo.time}
+                  tags={todo.tags}
+                  duration={todo.duration}
+                  onPlay={handlePlayTodo}
+                  onRestart={() => handleRestartTodo(todo.id)}
+                  onDelete={() => handleDeleteTodo(todo.id)}
+                  onComplete={(isCompleted) => handleCompleteTodo(todo.id, isCompleted)}
+                />
             );
           })
         ) : (

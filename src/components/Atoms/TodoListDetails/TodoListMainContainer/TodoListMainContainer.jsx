@@ -1,5 +1,3 @@
-
-
 import React, { useState, useEffect } from "react";
 import "./TodoListMainContainer.css";
 import DateTags from "../Tags/DateTags/DateTags";
@@ -17,13 +15,18 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
 
   useEffect(() => {
     const handleTimerStart = (event) => {
-      if (event.detail && event.detail.duration) {
+      // Only set running when this item's id matches the event's id
+      const startedId = event?.detail?.id;
+      if (startedId && startedId === id) {
         setIsTimerRunning(true);
+      } else {
+        setIsTimerRunning(false);
       }
     };
 
-    const handleTimerStop = () => {
-      setIsTimerRunning(false);
+    const handleTimerStop = (event) => {
+      const stoppedId = event?.detail?.id;
+      if (stoppedId && stoppedId === id) setIsTimerRunning(false);
     };
 
     window.addEventListener("startStopwatch", handleTimerStart);
@@ -33,7 +36,7 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
       window.removeEventListener("startStopwatch", handleTimerStart);
       window.removeEventListener("timerStopped", handleTimerStop);
     };
-  }, []);
+  }, [id]);
 
   const handleCheckboxChange = (e) => {
     setIsCompleted(e.target.checked);
@@ -43,16 +46,16 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
   const handlePlayClick = () => {
     if (isTimerRunning) {
       setIsTimerRunning(false);
-      window.dispatchEvent(new Event("pauseTimer"));
+      window.dispatchEvent(new CustomEvent("pauseTimer", { detail: { id } }));
     } else {
-      onPlay(duration);
+      onPlay(id, duration);
       setIsTimerRunning(true);
     }
   };
 
   const handleRestartClick = () => {
     setIsTimerRunning(false);
-    window.dispatchEvent(new Event("pauseTimer"));
+    window.dispatchEvent(new CustomEvent("pauseTimer", { detail: { id } }));
     onRestart();
   };
   return (
@@ -61,7 +64,7 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
 
       <div className="TodoListContext">
         <div className="TodoListContextRadio">
-          <CheckBox id={id} checked={isCompleted} onChange={handleCheckboxChange} />
+          <CheckBox id={`cbx-${id}`} checked={isCompleted} onChange={handleCheckboxChange} />
 
         </div>
 
