@@ -1,17 +1,16 @@
-.CircleBtnContainer{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 30px;
-    width: 30px;
+.CircleBtnContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  width: 30px;
 
-    border-radius: 50%;
-
+  border-radius: 50%;
 }
 
-.CircleBtnContainer img{
-    height: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.CircleBtnContainer img {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

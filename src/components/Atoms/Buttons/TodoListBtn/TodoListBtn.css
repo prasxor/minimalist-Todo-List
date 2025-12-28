@@ -1,21 +1,16 @@
-.TodolistBtnCustom{
-
-    height: 37px;
-    padding: 9px 19px;
-    width: max-content;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #1D283A;
-    border-radius: 14px;
-
-    
+.TodolistBtnCustom {
+  height: 37px;
+  padding: 9px 19px;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1d283a;
+  border-radius: 14px;
 }
 
-
-.TodolistBtnCustom p{
-    font-size: 15px;
-    font-weight: bold;
-    color: #FFFFFF;
-
+.TodolistBtnCustom p {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
 }

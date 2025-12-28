@@ -11,11 +11,9 @@
   flex-direction: column;
   border: 2px solid #334155;
   position: relative;
-
 }
 
 .upperContainer {
-
   height: 25%;
   min-height: 80px;
   width: 100%;
@@ -45,11 +43,9 @@
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
-  
 }
 
 .upperCotainerLeft {
-
   height: 100%;
   width: 60%;
   display: flex;
@@ -65,7 +61,6 @@
 }
 
 .todoListNotification {
-
   height: 26px;
   width: 26px;
   margin-left: 13px;
@@ -87,27 +82,23 @@
   border-radius: 50%;
   background-color: #485374;
   cursor: pointer;
-
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 
-
 ::-webkit-scrollbar-track {
   background: #334155;
 }
 
-
 ::-webkit-scrollbar-thumb {
-  background: #0F172A;
+  background: #0f172a;
   border-radius: 10px;
 }
 
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: #8b5cf6;
 }
 
 .todo-notifications-container {
@@ -153,7 +144,8 @@
 }
 
 @keyframes bounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
   }
   50% {

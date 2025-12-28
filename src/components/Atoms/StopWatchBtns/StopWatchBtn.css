@@ -1,10 +1,10 @@
-.StopWatchBtnContainer{
-    height: 35px;
-    width: 58px;
-    border-radius: 18px;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.StopWatchBtnContainer {
+  height: 35px;
+  width: 58px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
