@@ -18,9 +18,23 @@
   width: 80%;
 }
 
-.AddtodoComp{
+/* Mobile Restriction Logic */
+.mobile-restriction-wrapper {
+  display: none;
+}
 
-  width: 80%;
+@media (max-width: 1200px) {
+  .mobile-restriction-wrapper {
+    display: block;
+  }
+
+  .desktop-layout {
+    display: none !important;
+  }
+}
+
+.AddtodoComp{
+  flex: 4;
   display: flex;
   align-items: center;
   justify-content: center; 
@@ -39,12 +53,11 @@
   gap: 39px;
 }
 .StopwatchComp{
-
-  width: 20%;
+  flex: 1;
+  min-width: 200px;
 }
 
 .TodoListSection{
-  width: 0%;
   display: flex;
   align-items: center;
   justify-content: center;

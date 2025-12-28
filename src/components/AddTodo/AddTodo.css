@@ -83,8 +83,6 @@
   gap: 10px;
 }
 
-.TagsBtns button:hover {
-}
 
 [data-radix-popper-content-wrapper] {
   opacity: 1 !important;
