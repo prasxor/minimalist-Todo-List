@@ -10,7 +10,7 @@ import clearIcon from "../../assets/CloseBtn.svg";
 
 import playBtn from "../../assets/playBtnBig.svg";
 import pauseBtn from "../../assets/pause.svg";
-import expandBtn from "../../assets/fullscren.svg";
+import expandBtn from "../../assets/Fullscreen.svg";
 import StopWatchIcon from "../../assets/stopwatchIcon.svg";
 import TimerIcon from "../../assets/TimerIcon.svg";
 import { playNotificationSound } from "../../lib/utils";
