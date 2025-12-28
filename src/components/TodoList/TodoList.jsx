@@ -150,7 +150,6 @@ const TodoList = () => {
 
   return (
     <div className='TodoListMainContainer' style={{ overflowY: "auto", maxHeight: "400px" }}>
-      {/* iOS-style Notification Display */}
       {notifications.length > 0 && (
         <div className="todo-notifications-container">
           {notifications.map((notification) => (

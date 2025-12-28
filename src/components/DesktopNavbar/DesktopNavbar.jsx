@@ -16,12 +16,15 @@ const DesktopNavbar = () => {
         <div className="DesktopNavbarSubContainer2Comp">
           <DigitalClock />
         </div>
-        <div className="DesktopNavbarSubContainer2Comp">
+        {/* <div className="DesktopNavbarSubContainer2Comp">
           <LiveDatePreview />
-        </div>
+        </div> */}
       </div>
       <div className="DesktopNavbarSubContainer3">
         {/* <img src={ThemeToggleIcon} alt="" /> */}
+        <div className="DesktopNavbarSubContainer2Comp">
+          <LiveDatePreview />
+        </div>
       </div>
     </nav>
   )

@@ -73,9 +73,6 @@ const StopWatchComp = () => {
     }, [activeTodoId]);
 
     
-    // playNotificationSound imported from lib/utils
-    
-    // Convenience getters
     const isRunning = mode === "stopwatch" ? stopwatchRunning : timerRunning;
     const time = mode === "stopwatch" ? stopwatchTime : timerRemaining;
     const duration = timerDuration;
