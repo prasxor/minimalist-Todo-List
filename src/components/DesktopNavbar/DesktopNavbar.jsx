@@ -9,19 +9,17 @@ const DesktopNavbar = () => {
   return (
     <nav className='DesktopNavbarMainContainer'>
       <div className="DesktopNavbarSubContainer1">
-        {/* <h1>TodoMint</h1> */}
-       <img src={mainLogo} alt="" className='mainlogoImg'/>
+
+        <img src={mainLogo} alt="" className='mainlogoImg' />
       </div>
       <div className="DesktopNavbarSubContainer2">
         <div className="DesktopNavbarSubContainer2Comp">
           <DigitalClock />
         </div>
-        {/* <div className="DesktopNavbarSubContainer2Comp">
-          <LiveDatePreview />
-        </div> */}
+
       </div>
       <div className="DesktopNavbarSubContainer3">
-        {/* <img src={ThemeToggleIcon} alt="" /> */}
+
         <div className="DesktopNavbarSubContainer2Comp">
           <LiveDatePreview />
         </div>

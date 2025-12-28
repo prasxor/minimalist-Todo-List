@@ -4,11 +4,11 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    /* border: 2px solid #334155; */
+
     margin-top: 46px;
     border-radius: 18px;
     flex-direction: column;
-    /* padding: 18px 40px; */
+
     background-color: #222C4A;
 }
 
@@ -58,7 +58,7 @@
     font-size: 13px;
 }
 
-/* New styles for calendar and time picker */
+
 .TagsBtns {
 
     display: flex;
@@ -70,13 +70,13 @@
     opacity: 1 !important;
 }
 
-/* Style the buttons inside calendar and time picker */
+
 .TagsBtns button {
     background-color: #334155 !important;
     color: #94A3B8 !important;
     border: 1px solid #475569 !important;
     opacity: 1 !important;
-    /* width: 156px; */
+
     width: max-content;
     border-radius: 12px;
     display: flex;
@@ -84,17 +84,16 @@
     justify-content: space-between;
     padding: 0 20px;
     height: 50px;
-    /* border: 1px solid red; */
+
     gap: 10px;
     
 }
 
 .TagsBtns button:hover {
-    /* background-color: #475569 !important; */
-    /* color: #E2E8F0 !important; */
+
 }
 
-/* Style the popover content */
+
 [data-radix-popper-content-wrapper] {
     opacity: 1 !important;
     z-index: 50;
@@ -108,7 +107,7 @@
 
 .AddTodoFirstContainerInputs{
     width: 100%;
-    /* border: 1px solid green; */
+
     height: 50%;
     display: flex;
     align-items: center;
@@ -149,7 +148,7 @@
     flex-direction: row;
     height: 60%;
     width: 100%;
-    /* border: 1px solid red; */
+
     gap: 20px;
   }
 
@@ -159,20 +158,20 @@
     justify-content: flex-end;
     height: 40%;
     width: 100%;
-    /* border: 1px solid blue; */
+
   }
 
   .calendarMainContainer{
     display: flex;
     align-items: center;
     justify-content:space-around;
-    /* border: 1px solid blue; */
+
     
   }
 
   .visible{
     border: 1px solid #64748B;
-    /* display: static; */
+
     opacity: 100%;
     z-index: 1;
     background-color: #222C4A;
@@ -192,35 +191,35 @@
 
 
   .TimerContainer{
-    /* border: 1px solid red; */
+
     width: 102px;
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* gap: 10px; */
+
   }
 
   .TimerBtn{
     height: 100%;
     font-weight: bold;
     font-size: 14px;
-    /* border: 1px solid yellow !important; */
+
   }
 
   .clockComp{
    height: 100%;
-    /* border: 1px solid rgb(136, 255, 0); */
+
     width: 22px;
   }
 
 
 
   .clockInputComp{
-    /* border: 1px solid green; */
+
     border: none;
     border: 1px solid #64748B !important;
-    /* display: static; */
+
     opacity: 100%;
     z-index: 1;
     background-color: #222C4A;
@@ -232,7 +231,7 @@
   }
 
 
-  /* Active state colors for priority buttons */
+
 button[data-priority='High'].active {
   background-color: #EF4444 !important;
   color: #fff !important;

@@ -1,6 +1,6 @@
 .DateTagsContainer {
   height: 26px;
-  /* border: 1px solid red; */
+
   width: max-content;
   border-radius: 8px;
   display: flex;
@@ -17,5 +17,5 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* font-family: "Inter", sans-serif; */
+
 }

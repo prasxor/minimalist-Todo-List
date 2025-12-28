@@ -12,18 +12,18 @@
   color: #FFFFFF;
   font-size: 14px;
   font-weight: normal;
-  /* margin: 5px; */
+
   font-size: 16px;
   font-weight: bold;
 
 }
 
 .SubmitbtnsContainer img{
-    /* border: 1px solid red; */
+
     height:100%;
     object-fit: cover;
     scale: 1.5;
-    /* width: 20%; */
+
 }
 
 .SubmitbtnsContainer1 {
@@ -42,7 +42,7 @@
   font-size: 14px;
   font-weight: normal;
   
-  /* margin: 5px; */
+
   font-size: 12px;
   font-weight: bold;
 

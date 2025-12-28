@@ -17,8 +17,6 @@ const AddTodo = () => {
 
 
   const [activeBtn, setActiveBtn] = useState(null);
-  const [selectedTags, setSelectedTags] = useState([]);
-  const [submissionMessage, setSubmissionMessage] = useState(null);
   const [taskDuration, setTaskDuration] = useState({ hours: 0, minutes: 0 });
 
 
@@ -32,7 +30,6 @@ const AddTodo = () => {
     e.preventDefault();
 
     if (!taskText.trim()) {
-      setSubmissionMessage({ type: 'error', text: 'Task description cannot be empty.' });
       return;
     }
 
@@ -42,7 +39,6 @@ const AddTodo = () => {
       id: Date.now(),
       task: taskText.trim(),
       priority: priorityLabel,
-      // tags: selectedTags,
       time: taskTime,
       duration: taskDuration,
       isCompleted: false,
@@ -53,16 +49,14 @@ const AddTodo = () => {
       const updatedTodos = [...existingTodos, taskObject];
 
       localStorage.setItem("todos", JSON.stringify(updatedTodos));
-      // setTodos(updatedTodos); 
       window.dispatchEvent(new Event("todosUpdated"));
     } catch (error) {
       console.error("Failed to save todos to localStorage:", error);
     }
 
-    setSubmissionMessage({ type: 'success', text: 'Task added successfully!' });
+
     setTaskText('');
     setActiveBtn(null);
-    setSelectedTags([]);
   };
 
 
@@ -86,22 +80,14 @@ const AddTodo = () => {
 
         <div className='AddTodoSecondTags'>
           <div className="TagsBtns">
-            {/* Calendar */}
-            {/*   <div className="inline-flex items-center">
-             <Calendar25
-                date={taskDate}
-                onDateChange={(newDate) => {
-                  if (newDate instanceof Date && !isNaN(newDate)) setTaskDate(newDate);
-                }}
-              /> 
-            </div>*/}
 
-            {/* Time Picker */}
+
+
             <div className="inline-flex items-center">
               <TimePicker time={taskTime} onTimeChange={setTaskTime} />
             </div>
 
-            {/* Priority Buttons */}
+
             {btns.map((btn) => (
               <AddTodoImportantBtn
                 key={btn.id}

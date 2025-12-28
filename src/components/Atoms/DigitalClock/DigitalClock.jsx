@@ -20,7 +20,18 @@ export default function DigitalClock() {
     const seconds = now.getSeconds();
     const ampm = hours >= 12 ? "PM" : "AM";
 
-    hours = hours % 12 || 12; 
+    hours = hours % 12 || 12;
+    return `${format(hours)}:${format(minutes)}:${format(seconds)} ${format(ampm)}`;
+  }
+
+  function getCurrentTime() {
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
     return `${format(hours)}:${format(minutes)}:${format(seconds)} ${format(ampm)}`;
   }
 

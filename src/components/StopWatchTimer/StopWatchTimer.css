@@ -5,7 +5,7 @@
     position: relative;
     height: 150px;
     width: 150px;
-    /* border: 1px solid red; */
+
 }
 .circleDiv p {
     position: absolute;
@@ -17,7 +17,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* border: 1px solid red; */
+
     height: 50px;
     width: 50px;
 }

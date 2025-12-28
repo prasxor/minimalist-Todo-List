@@ -15,7 +15,7 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
 
   useEffect(() => {
     const handleTimerStart = (event) => {
-      // Only set running when this item's id matches the event's id
+
       const startedId = event?.detail?.id;
       if (startedId && startedId === id) {
         setIsTimerRunning(true);
@@ -75,7 +75,7 @@ const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, o
             transition: "all 0.2s ease",
           }}>{title}</h3>
           <div className="TodoListContextTags">
-            {/* <DateTags data={date} /> */}
+
             <DateTags data={time} />
             <p className="HashtagContext">
               <span>

@@ -32,7 +32,7 @@ const TodoList = () => {
   }, []);
 
 
-  // Check for task notifications every minute
+
   useEffect(() => {
     const checkTaskTimes = () => {
       const now = new Date();
@@ -44,12 +44,12 @@ const TodoList = () => {
         if (todo.time && !todo.completed) {
           const todoTime24 = convertTo24Hour(todo.time);
 
-          // Check if current time matches task time
+
           if (todoTime24 === currentTime24) {
-            // Check if we've already shown this notification
+
             const notificationKey = `${todo.id}-${todo.time}`;
             if (!notifications.some((n) => n.key === notificationKey)) {
-              // Create new notification
+
               const newNotification = {
                 key: notificationKey,
                 id: todo.id,
@@ -58,14 +58,14 @@ const TodoList = () => {
                 timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               };
 
-              // include description (if available) or scheduled time
+
               newNotification.description = todo.description || `Scheduled at ${todo.time || ''}`;
               setNotifications((prev) => [...prev, newNotification]);
 
-              // play shared notification sound
-              try { playNotificationSound(); } catch { /* ignore */ }
 
-              // Auto-dismiss notification after 5 seconds
+              try { playNotificationSound(); } catch { }
+
+
               setTimeout(() => {
                 setNotifications((prev) => prev.filter((n) => n.key !== notificationKey));
               }, 10000);
@@ -75,7 +75,7 @@ const TodoList = () => {
       });
     };
 
-    // Check every 30 seconds for task times
+
     const interval = setInterval(checkTaskTimes, 60000);
     return () => clearInterval(interval);
   }, [todos, notifications]);
@@ -96,7 +96,7 @@ const TodoList = () => {
       });
     }
 
-    // Default: show newest todos on top (by id timestamp descending)
+
     if (sortType === "default") {
       sorted.sort((a, b) => (b.id || 0) - (a.id || 0));
     }
@@ -156,7 +156,7 @@ const TodoList = () => {
             <div key={notification.key} className="macos-notification">
               <div className="notification-left">
                 <img src={StopWatchIcon} alt="app" className="notification-app-icon" />
-                </div>
+              </div>
               <div className="notification-content">
                 <div className="notification-title">{notification.title}</div>
                 <div className="notification-message">{notification.description}</div>
@@ -249,19 +249,19 @@ const TodoList = () => {
 
             return (
               <TodoListMainContainer
-                  key={todo.id}
-                  importantTagColor={color}
-                  id={todo.id}
-                  title={todo.task}
-                  date={todo.date}
-                  time={todo.time}
-                  tags={todo.tags}
-                  duration={todo.duration}
-                  onPlay={handlePlayTodo}
-                  onRestart={() => handleRestartTodo(todo.id)}
-                  onDelete={() => handleDeleteTodo(todo.id)}
-                  onComplete={(isCompleted) => handleCompleteTodo(todo.id, isCompleted)}
-                />
+                key={todo.id}
+                importantTagColor={color}
+                id={todo.id}
+                title={todo.task}
+                date={todo.date}
+                time={todo.time}
+                tags={todo.tags}
+                duration={todo.duration}
+                onPlay={handlePlayTodo}
+                onRestart={() => handleRestartTodo(todo.id)}
+                onDelete={() => handleDeleteTodo(todo.id)}
+                onComplete={(isCompleted) => handleCompleteTodo(todo.id, isCompleted)}
+              />
             );
           })
         ) : (

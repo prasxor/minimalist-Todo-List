@@ -1,13 +1,13 @@
 .stopWatchCompMainContainer{
     height: 276px;
-    /* width: 235px; */
+
     width: 100%;
     border: 2px solid #334155;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-top: 46px;
-    /* margin-left: 39px; */
+
     border-radius: 18px;
     flex-direction: column;
     padding: 8px;
@@ -17,7 +17,7 @@
 .StopWatchTopContainer{
     height: 70%;
     width: 100%;
-    /* border: 1px solid blue; */
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,7 +26,7 @@
 .StopWatchmiddleContainer{
     height: 20%;
     width: 100%;
-    /* border: 1px solid green; */
+
     display: flex;
     align-items:center;
     justify-content: center;
@@ -38,7 +38,7 @@
     height: 15%;
     width: 100%;
     min-width: 50px;
-    /* border: 1px solid red; */
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -47,7 +47,7 @@
 }
 
 .circleDiv{
-    /* background-color: red; */
+
     outline: 13px solid #8B5CF6;
     height: 134px;
     width: 134px;
@@ -67,7 +67,7 @@
 }
 
 .stopwatchToggle{
-    /* border: 1px solid red; */
+
     height: 100%;
     width: 50%;
     display: flex;
@@ -76,7 +76,7 @@
 }
 
 
-/* ai code  */
+
 
 .switch {
   position: relative;
@@ -145,7 +145,7 @@ input:checked + .slider:before {
 .toggleIndicator {
   position: absolute;
   height: 26px;
-  /* width: 44px; */
+
   width: 50%;
   background: #8b5cf6;
   border-radius: 40px;
@@ -162,12 +162,11 @@ input:checked + .slider:before {
 }
 
 .toggleIcon {
-  /* height: 18px;
-  width: 18px; */
+
   z-index: 1;
   opacity: 0.55;
   transition: 0.25s;
-  /* border: 1px solid red; */
+
   height: 100%;
   width: 100%;
   padding: 5px;
@@ -178,7 +177,7 @@ input:checked + .slider:before {
   filter: brightness(1.2);
 }
 
-/* Modal styles for timer input */
+
 .sw-modal-overlay {
   position: fixed;
   inset: 0;
@@ -208,7 +207,7 @@ input:checked + .slider:before {
 .sw-btn-primary { background:#8B5CF6; color:white; }
 .sw-btn-secondary { background:transparent; border:1px solid #334155; color:#cbd5e1; }
 
-/* macOS-style Notification */
+
 @keyframes slideInRight {
     from {
         transform: translateX(400px);
@@ -290,7 +289,7 @@ input:checked + .slider:before {
     color: #ffffff;
 }
 
-/* Updated macOS pill style */
+
 .macos-notification {
   position: fixed;
   top: 28px;
