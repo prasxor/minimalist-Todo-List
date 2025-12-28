@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import "./StopWatchComp.css";
-import { CircularProgress, CircularProgressLabel } from "@chakra-ui/react";
+import { CircularProgress, CircularProgressLabel } from "../Atoms/CircularProgress";
 import StopWatchBtn from "../Atoms/StopWatchBtns/StopWatchBtn";
 import TimerModal from "./TimerModal";
 import restartIcon from "../../assets/RestartBtn.svg";
@@ -250,12 +250,14 @@ const StopWatchComp = () => {
                     </button>
                 )}
 
-                <CircularProgress value={progress + tick + 0} size={circleSize} thickness={thickness} capIsRound borderRadius="50%">
+                <CircularProgress value={progress + tick + 0} size={circleSize} thickness={thickness} capIsRound borderRadius="50%" trackColor="rgba(255,255,255,0.2)" color="white">
                     <CircularProgressLabel
-                        fontSize={labelFont}
-                        fontWeight={600}
-                        fontFamily="Inter"
-                        color="white"
+                        style={{
+                            fontSize: labelFont,
+                            fontWeight: 600,
+                            fontFamily: "Inter",
+                            color: "white"
+                        }}
                     >
                         {formatTime(time)}
                     </CircularProgressLabel>

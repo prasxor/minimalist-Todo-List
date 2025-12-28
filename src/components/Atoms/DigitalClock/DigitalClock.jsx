@@ -8,7 +8,7 @@ export default function DigitalClock() {
   useEffect(() => {
     const timer = setInterval(() => {
       setTime(getCurrentTime());
-    }, 900);
+    }, 1000);
 
     return () => clearInterval(timer);
   }, []);
