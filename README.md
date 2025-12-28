@@ -86,6 +86,3 @@ Contributions make the open-source community such an amazing place to learn, ins
 
 ---
 
-<p align="center">
-  Built with ❤️ by <a href="https://github.com/prasxor">Prasxor</a>
-</p>
