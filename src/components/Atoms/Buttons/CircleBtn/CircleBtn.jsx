@@ -4,7 +4,7 @@ import "./CircleBtn.css"
 const CircleBtn = ({img, bgc, onClick}) => {
   return (
     <button className='CircleBtnContainer' style={{backgroundColor : bgc}} onClick={onClick}>
-        <img src={img} alt="" />
+        <img src={img} alt="image" />
     </button>
   )
 }

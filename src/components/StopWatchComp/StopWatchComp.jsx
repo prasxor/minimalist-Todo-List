@@ -341,12 +341,14 @@ const StopWatchComp = () => {
                             src={StopWatchIcon}
                             className={`toggleIcon ${mode === "stopwatch" ? "active" : ""}`}
                             onClick={() => setMode("stopwatch")}
+                            alt="image"
                         />
 
                         <img
                             src={TimerIcon}
                             className={`toggleIcon ${mode === "timer" ? "active" : ""}`}
                             onClick={() => setMode("timer")}
+                            alt="image"
                         />
                     </div>
                 </div>

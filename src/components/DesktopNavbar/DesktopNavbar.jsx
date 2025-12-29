@@ -10,7 +10,7 @@ const DesktopNavbar = () => {
     <nav className='DesktopNavbarMainContainer'>
       <div className="DesktopNavbarSubContainer1">
 
-        <img src={mainLogo} alt="" className='mainlogoImg' fetchPriority="high" />
+        <img src={mainLogo} alt="image" className='mainlogoImg' fetchPriority="high" />
       </div>
       <div className="DesktopNavbarSubContainer2">
         <div className="DesktopNavbarSubContainer2Comp">
