@@ -1,249 +1,219 @@
 .AddTodoMainContainer {
-    height: 276px;
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    /* border: 2px solid #334155; */
-    margin-top: 46px;
-    border-radius: 18px;
-    flex-direction: column;
-    /* padding: 18px 40px; */
-    background-color: #222C4A;
+  height: 276px;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 46px;
+  border-radius: 18px;
+  flex-direction: column;
+  background-color: #222c4a;
 }
 
 .AddTodoMainContainer1 {
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    border: 2px solid #334155;
-    border-radius: 18px;
-    flex-direction: column;
-    padding: 18px 40px;
-    background-color: #222C4A;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border: 2px solid #334155;
+  border-radius: 18px;
+  flex-direction: column;
+  padding: 18px 40px;
+  background-color: #222c4a;
 }
 
 .AddTodoFirstContainer {
-    height: 40%;
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
+  height: 40%;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .AddTodoSecondTags {
-    height: 60%;
-    width: 100%; 
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
+  height: 60%;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .AddTodoFirstContainerHeading {
-    width: 100%;
-    height: 40%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
+  width: 100%;
+  height: 40%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
 .AddTodoFirstContainerHeading h3 {
-    width: 100%;
-    height: 100%;
-    color: #64748B;
-    font-size: 13px;
+  width: 100%;
+  height: 100%;
+  color: #64748b;
+  font-size: 13px;
 }
 
-/* New styles for calendar and time picker */
 .TagsBtns {
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .TagsBtns > div {
-    opacity: 1 !important;
+  opacity: 1 !important;
 }
 
-/* Style the buttons inside calendar and time picker */
 .TagsBtns button {
-    background-color: #334155 !important;
-    color: #94A3B8 !important;
-    border: 1px solid #475569 !important;
-    opacity: 1 !important;
-    /* width: 156px; */
-    width: max-content;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    height: 50px;
-    /* border: 1px solid red; */
-    gap: 10px;
-    
+  background-color: #334155 !important;
+  color: #94a3b8 !important;
+  border: 1px solid #475569 !important;
+  opacity: 1 !important;
+
+  width: max-content;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 50px;
+
+  gap: 10px;
 }
 
-.TagsBtns button:hover {
-    /* background-color: #475569 !important; */
-    /* color: #E2E8F0 !important; */
-}
 
-/* Style the popover content */
 [data-radix-popper-content-wrapper] {
-    opacity: 1 !important;
-    z-index: 50;
-}
-    /* font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    opacity: 0.8;
-} */
-
-.AddTodoFirstContainerInputs{
-    width: 100%;
-    /* border: 1px solid green; */
-    height: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    border-bottom: 2px solid #334155;
-    
+  opacity: 1 !important;
+  z-index: 50;
 }
 
-.AddTodoFirstContainerInputs input{
-    width: 100%;
-    border: none;
-    height: 100%;
-    background-color: transparent;
-    border: none;
-    font-size: 20px;
-    color: #F8FAFC;
-    font-weight: 500;
-    font-family: "Inter", sans-serif;
+.AddTodoFirstContainerInputs {
+  width: 100%;
+
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 2px solid #334155;
 }
 
-.AddTodoFirstContainerInputs input::placeholder{
-    font-size: 20px;
-    color: #F8FAFC;
-    font-weight: 500;
-    opacity: 80%;
-    font-family: "Inter", sans-serif;
+.AddTodoFirstContainerInputs input {
+  width: 100%;
+  border: none;
+  height: 100%;
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+  color: #f8fafc;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+}
+
+.AddTodoFirstContainerInputs input::placeholder {
+  font-size: 20px;
+  color: #f8fafc;
+  font-weight: 500;
+  opacity: 80%;
+  font-family: "Inter", sans-serif;
 }
 
 .AddTodoFirstContainerInputs input:focus {
-  outline: none; 
-  border-color: #999; 
-  box-shadow: none; }
+  outline: none;
+  border-color: #999;
+  box-shadow: none;
+}
 
-  .TagsBtns{
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: row;
-    height: 60%;
-    width: 100%;
-    /* border: 1px solid red; */
-    gap: 20px;
-  }
+.TagsBtns {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  height: 60%;
+  width: 100%;
 
-  .AddTodoSecondSubmitBtn{
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    height: 40%;
-    width: 100%;
-    /* border: 1px solid blue; */
-  }
+  gap: 20px;
+}
 
-  .calendarMainContainer{
-    display: flex;
-    align-items: center;
-    justify-content:space-around;
-    /* border: 1px solid blue; */
-    
-  }
+.AddTodoSecondSubmitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 40%;
+  width: 100%;
+}
 
-  .visible{
-    border: 1px solid #64748B;
-    /* display: static; */
-    opacity: 100%;
-    z-index: 1;
-    background-color: #222C4A;
-    color: #F8FAFC;
-  }
+.calendarMainContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
 
+.visible {
+  border: 1px solid #64748b;
 
-  .DateTitle{
-    display: flex;
-    align-items: center;
-    justify-content:space-evenly;
-    flex-direction: row-reverse;
-    padding:0 10px;
-    font-weight: bold;
-    padding: 0 20px;
-  }
+  opacity: 100%;
+  z-index: 1;
+  background-color: #222c4a;
+  color: #f8fafc;
+}
 
+.DateTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: row-reverse;
+  padding: 0 10px;
+  font-weight: bold;
+  padding: 0 20px;
+}
 
-  .TimerContainer{
-    /* border: 1px solid red; */
-    width: 102px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    /* gap: 10px; */
-  }
+.TimerContainer {
+  width: 102px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-  .TimerBtn{
-    height: 100%;
-    font-weight: bold;
-    font-size: 14px;
-    /* border: 1px solid yellow !important; */
-  }
+.TimerBtn {
+  height: 100%;
+  font-weight: bold;
+  font-size: 14px;
+}
 
-  .clockComp{
-   height: 100%;
-    /* border: 1px solid rgb(136, 255, 0); */
-    width: 22px;
-  }
+.clockComp {
+  height: 100%;
 
+  width: 22px;
+}
 
+.clockInputComp {
+  border: none;
+  border: 1px solid #64748b !important;
 
-  .clockInputComp{
-    /* border: 1px solid green; */
-    border: none;
-    border: 1px solid #64748B !important;
-    /* display: static; */
-    opacity: 100%;
-    z-index: 1;
-    background-color: #222C4A;
-    color: #F8FAFC !important;
-  }
+  opacity: 100%;
+  z-index: 1;
+  background-color: #222c4a;
+  color: #f8fafc !important;
+}
 
-  .clockInputComp input{
-    color: white;
-  }
+.clockInputComp input {
+  color: white;
+}
 
-
-  /* Active state colors for priority buttons */
-button[data-priority='High'].active {
-  background-color: #EF4444 !important;
+button[data-priority="High"].active {
+  background-color: #ef4444 !important;
   color: #fff !important;
 }
 
-button[data-priority='Medium'].active {
-  background-color: #F59E0B !important;
+button[data-priority="Medium"].active {
+  background-color: #f59e0b !important;
   color: #fff !important;
 }
 
-button[data-priority='Low'].active {
-  background-color: #10B981 !important;
+button[data-priority="Low"].active {
+  background-color: #10b981 !important;
   color: #fff !important;
 }

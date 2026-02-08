@@ -1,66 +1,409 @@
-.stopWatchCompMainContainer{
-    height: 276px;
-    /* width: 235px; */
-    width: 100%;
-    border: 2px solid #334155;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 46px;
-    /* margin-left: 39px; */
-    border-radius: 18px;
-    flex-direction: column;
-    padding: 8px;
-    background-color: #222C4A;
-    
-}
-.StopWatchTopContainer{
-    height: 70%;
-    width: 100%;
-    /* border: 1px solid blue; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.stopWatchCompMainContainer {
+  height: 276px;
 
-.StopWatchmiddleContainer{
-    height: 20%;
-    width: 100%;
-    /* border: 1px solid green; */
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    flex-direction: row;
-    gap: 18px;
+  width: 100%;
+  border: 2px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 46px;
+
+  border-radius: 18px;
+  flex-direction: column;
+  padding: 8px;
+  background-color: #222c4a;
+}
+.StopWatchTopContainer {
+  height: 70%;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.StopWatchbottomContainer{
-    height: 10%;
-    width: 100%;
-    /* border: 1px solid red; */
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    flex-direction: row;
+.StopWatchmiddleContainer {
+  height: 20%;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 18px;
 }
 
-.circleDiv{
-    /* background-color: red; */
-    outline: 13px solid #8B5CF6;
-    height: 134px;
-    width: 134px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.StopWatchbottomContainer {
+  height: 15%;
+  width: 100%;
+  min-width: 50px;
 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  flex-direction: row;
 }
 
-.circleDiv p{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 35px;
+.circleDiv {
+  outline: 13px solid #8b5cf6;
+  height: 134px;
+  width: 134px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circleDiv p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 35px;
+}
+
+.stopwatchToggle {
+  height: 100%;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  display: inline-block;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #8b5cf6;
+  border-radius: 34px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 2px;
+  background: #222c4a;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background: #4d1b28;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.addTimeBtn {
+  height: 24px;
+  width: 24px;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  border: none;
+}
+
+.toggleContainer {
+  height: 30px;
+  width: 90px;
+  background: #3b425c;
+  border-radius: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.toggleIndicator {
+  position: absolute;
+  height: 26px;
+
+  width: 50%;
+  background: #8b5cf6;
+  border-radius: 40px;
+  transition: 0.25s ease;
+  z-index: 0;
+}
+
+.toggleIndicator.left {
+  left: 3px;
+}
+
+.toggleIndicator.right {
+  left: 43px;
+}
+
+.toggleIcon {
+  z-index: 1;
+  opacity: 0.55;
+  transition: 0.25s;
+
+  height: 100%;
+  width: 100%;
+  padding: 5px;
+}
+
+.toggleIcon.active {
+  opacity: 1;
+  filter: brightness(1.2);
+}
+
+.sw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.sw-modal {
+  background: #0f1724;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 420px;
+  box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+  position: relative;
+}
+.sw-modal-title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  text-align: center;
+}
+.sw-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sw-modal-inputs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.sw-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sw-input-group label {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.sw-input-group input {
+  width: 110px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: white;
+  text-align: center;
+}
+.sw-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.sw-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+}
+.sw-btn-primary {
+  background: #8b5cf6;
+  color: white;
+}
+.sw-btn-secondary {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.macos-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInRight 0.4s ease-out;
+  z-index: 9999;
+}
+
+.macos-notification:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.notification-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.notification-message {
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.notification-close:hover {
+  color: #ffffff;
+}
+
+.macos-notification {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  background: rgba(24, 26, 29, 0.6);
+  backdrop-filter: blur(12px) saturate(120%);
+  border-radius: 28px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  min-width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  animation: slideInRight 0.36s cubic-bezier(0.22, 0.9, 0.25, 1);
+  z-index: 9999;
+}
+
+.macos-notification .notification-left {
+  flex-shrink: 0;
+}
+
+.notification-app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2b6cb0 0%, #805ad5 100%);
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.macos-notification .notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.macos-notification .notification-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.macos-notification .notification-message {
+  font-size: 13px;
+  color: #d1d5db;
+  margin-top: 2px;
+}
+
+.macos-notification .notification-time {
+  position: absolute;
+  top: 8px;
+  right: 46px;
+  font-size: 12px;
+  color: #c0c4c8;
+}
+
+.macos-notification .notification-close {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 10px;
+  margin-left: 8px;
+}
+
+@media (max-width: 420px) {
+  .macos-notification {
+    right: 12px;
+    left: 12px;
+    min-width: auto;
+    max-width: calc(100% - 24px);
+  }
+  .notification-time {
+    right: 36px;
+  }
 }

@@ -1,108 +1,62 @@
-// import React from 'react'
-// import "./TodoListMainContainer.css"
-// import DateTags from '../Tags/DateTags/DateTags'
-// import TodoListBtn from '../../Buttons/TodoListBtn/TodoListBtn'
-// import CircleBtn from '../../Buttons/CircleBtn/CircleBtn'
-// import playBtn from "../../../../assets/playBtn.svg"
-// import CloseBtn from "../../../../assets/CloseBtn.svg"
-// import RestartBtn from "../../../../assets/RestartBtn.svg"
-
-// const TodoListMainContainer = () => {
-//     return (
-//         <div className='TodoListSubMainContainer'>
-//             <div className="importantTag">
-
-//             </div>
-//             <div className="TodoListContext">
-//                 <div class="TodoListContextRadio">
-//                     <input type="radio" class="radio" id="radio-4" name="group" />
-//                     <label for="radio-4"></label>
-//                 </div>
-//                 <div className='TodoListContextTitles'>
-//                     <h3>Lorem ipsum dolor sit.</h3>
-//                     <div className='TodoListContextTags'>
-//                         <DateTags />
-//                         <DateTags />
-//                         <p className='HashtagContext'>
-//                             <span>#</span><span>urgent</span>
-//                         </p>
-//                     </div>
-//                 </div>
-//             </div>
-//             <div className='TodolistRightContainer'>
-//                 <TodoListBtn />
-//                 <CircleBtn img={playBtn} bgc={"#0F3F40"} />
-//                 <CircleBtn img={RestartBtn} bgc={"#242E4C"} />
-//                 <CircleBtn img={CloseBtn} bgc={"#4B1120"} />
-//             </div>
-//         </div>
-//     )
-// }
-
-// export default TodoListMainContainer
-
-
-
-// import React from "react";
-// import "./TodoListMainContainer.css";
-// import DateTags from "../Tags/DateTags/DateTags";
-// import TodoListBtn from "../../Buttons/TodoListBtn/TodoListBtn";
-// import CircleBtn from "../../Buttons/CircleBtn/CircleBtn";
-// import playBtn from "../../../../assets/playBtn.svg";
-// import CloseBtn from "../../../../assets/CloseBtn.svg";
-// import RestartBtn from "../../../../assets/RestartBtn.svg";
-// import CheckBox from "../../CheckBox/CheckBox";
-
-// const TodoListMainContainer = ({importantTagColor, id}) => {
-//   return (
-//     <div className="TodoListSubMainContainer">
-//       <div className="importantTag" style={{backgroundColor: importantTagColor}}></div>
-
-//       <div className="TodoListContext">
-//         <div className="TodoListContextRadio">
-//        <CheckBox id={id} />
-//         </div>
-//         <div className="TodoListContextTitles">
-//           <h3>Lorem ipsum dolor sit.</h3>
-//           <div className="TodoListContextTags">
-//             <DateTags data={'15 Oct'}/>
-//             <DateTags data={'12:00 PM'}/>
-//             {/* <p className="HashtagContext">
-//               <span>#</span>
-//               <span>urgent</span>
-//             </p> */}
-//           </div>
-//         </div>
-//       </div>
-
-//       <div className="TodolistRightContainer">
-//         {/* <TodoListBtn /> */}
-//         <CircleBtn img={playBtn} bgc={"#0F3F40"} />
-//         <CircleBtn img={RestartBtn} bgc={"#242E4C"} />
-//         <CircleBtn img={CloseBtn} bgc={"#4B1120"} />
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default TodoListMainContainer;
-
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./TodoListMainContainer.css";
 import DateTags from "../Tags/DateTags/DateTags";
 import CircleBtn from "../../Buttons/CircleBtn/CircleBtn";
 import playBtn from "../../../../assets/playBtn.svg";
+import pauseBtn from "../../../../assets/pause.svg";
 import CloseBtn from "../../../../assets/CloseBtn.svg";
 import RestartBtn from "../../../../assets/RestartBtn.svg";
 import CheckBox from "../../CheckBox/CheckBox";
 
-const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags = [] }) => {
+const TodoListMainContainer = ({ importantTagColor, id, title, duration, time, onPlay, onRestart, onDelete, onComplete }) => {
 
   const [isCompleted, setIsCompleted] = useState(false);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+
+  useEffect(() => {
+    const handleTimerStart = (event) => {
+
+      const startedId = event?.detail?.id;
+      if (startedId && startedId === id) {
+        setIsTimerRunning(true);
+      } else {
+        setIsTimerRunning(false);
+      }
+    };
+
+    const handleTimerStop = (event) => {
+      const stoppedId = event?.detail?.id;
+      if (stoppedId && stoppedId === id) setIsTimerRunning(false);
+    };
+
+    window.addEventListener("startStopwatch", handleTimerStart);
+    window.addEventListener("timerStopped", handleTimerStop);
+
+    return () => {
+      window.removeEventListener("startStopwatch", handleTimerStart);
+      window.removeEventListener("timerStopped", handleTimerStop);
+    };
+  }, [id]);
 
   const handleCheckboxChange = (e) => {
     setIsCompleted(e.target.checked);
+    onComplete(e.target.checked);
+  };
+
+  const handlePlayClick = () => {
+    if (isTimerRunning) {
+      setIsTimerRunning(false);
+      window.dispatchEvent(new CustomEvent("pauseTimer", { detail: { id } }));
+    } else {
+      onPlay(id, duration);
+      setIsTimerRunning(true);
+    }
+  };
+
+  const handleRestartClick = () => {
+    setIsTimerRunning(false);
+    window.dispatchEvent(new CustomEvent("pauseTimer", { detail: { id } }));
+    onRestart();
   };
   return (
     <div className="TodoListSubMainContainer">
@@ -110,32 +64,37 @@ const TodoListMainContainer = ({ importantTagColor, id, title, date, time, tags 
 
       <div className="TodoListContext">
         <div className="TodoListContextRadio">
-        <CheckBox id={id} checked={isCompleted} onChange={handleCheckboxChange} />
+          <CheckBox id={`cbx-${id}`} checked={isCompleted} onChange={handleCheckboxChange} />
 
         </div>
 
         <div className="TodoListContextTitles">
-          <h3  style={{
+          <h3 style={{
             textDecoration: isCompleted ? "line-through" : "none",
             color: isCompleted ? "#888" : "#fff",
             transition: "all 0.2s ease",
           }}>{title}</h3>
           <div className="TodoListContextTags">
-            {/* <DateTags data={date} /> */}
+
             <DateTags data={time} />
-            {/* {tags.map((tag, index) => (
-              <p className="HashtagContext" key={index}>
-                <span>#</span><span>{tag}</span>
-              </p>
-            ))} */}
+            <p className="HashtagContext">
+              <span>
+                {duration?.hours || duration?.minutes
+                  ? `${duration.hours > 0 ? `${duration.hours}h ` : ""}${duration.minutes > 0 ? `${duration.minutes}m` : ""}`
+                  : ""}
+
+              </span>
+            </p>
+
+
           </div>
         </div>
       </div>
 
       <div className="TodolistRightContainer">
-        <CircleBtn img={playBtn} bgc={"#0F3F40"} />
-        <CircleBtn img={RestartBtn} bgc={"#242E4C"} />
-        <CircleBtn img={CloseBtn} bgc={"#4B1120"} />
+        <CircleBtn img={isTimerRunning ? pauseBtn : playBtn} bgc={"#0F3F40"} onClick={handlePlayClick} />
+        <CircleBtn img={RestartBtn} bgc={"#242E4C"} onClick={handleRestartClick} />
+        <CircleBtn img={CloseBtn} bgc={"#4B1120"} onClick={onDelete} />
       </div>
     </div>
   );

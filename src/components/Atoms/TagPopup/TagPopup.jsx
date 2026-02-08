@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState,react } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TagPopup = ({ tags, onAddTag, onRemoveTag, onClose }) => {
     const [newTag, setNewTag] = useState('');
@@ -26,10 +26,10 @@ const TagPopup = ({ tags, onAddTag, onRemoveTag, onClose }) => {
     };
 
     return (
-        // Uses Tailwind for positioning/animation/popup look (not covered by external CSS)
+
         <div className="absolute z-30 top-12 left-0 w-64 bg-[#222C4A] p-4 rounded-xl shadow-2xl border border-[#334155] animate-fadeInUp">
             <div className="flex flex-col space-y-3">
-                {/* Tag Input */}
+
                 <div className="relative">
                     <span className="absolute left-3 top-2 text-slate-400 font-bold">#</span>
                     <input
@@ -43,7 +43,7 @@ const TagPopup = ({ tags, onAddTag, onRemoveTag, onClose }) => {
                     />
                 </div>
 
-                {/* Selected Tags Display */}
+
                 <div className="min-h-[40px] max-h-32 overflow-y-auto space-y-1 p-1">
                     {tags.length > 0 ? (
                         tags.map((tag, index) => (
@@ -68,7 +68,7 @@ const TagPopup = ({ tags, onAddTag, onRemoveTag, onClose }) => {
                     )}
                 </div>
 
-                {/* Done Button */}
+
                 <button
                     type="button"
                     onClick={onClose}

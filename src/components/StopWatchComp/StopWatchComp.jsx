@@ -1,27 +1,366 @@
-import React from 'react'
-import "./StopWatchComp.css"
-import Pause from "../../assets/pause.svg"
-import stopwatchPlus from "../../assets/stopwatchPlus.svg"
-import FullScreen from "../../assets/Fullscren.svg"
-import closeIcon from "../../assets/closeIcon.svg"
-import StopWatchBtn from '../Atoms/StopWatchBtns/StopWatchBtn'
-import StopWatchTimer from '../StopWatchTimer/StopWatchTimer'
+
+
+import React, { useState, useEffect, useRef } from "react";
+import "./StopWatchComp.css";
+import { CircularProgress, CircularProgressLabel } from "../Atoms/CircularProgress";
+import StopWatchBtn from "../Atoms/StopWatchBtns/StopWatchBtn";
+import TimerModal from "./TimerModal";
+import restartIcon from "../../assets/RestartBtn.svg";
+import clearIcon from "../../assets/CloseBtn.svg";
+
+import playBtn from "../../assets/playBtnBig.svg";
+import pauseBtn from "../../assets/pause.svg";
+import expandBtn from "../../assets/Fullscreen.svg";
+import StopWatchIcon from "../../assets/stopwatchIcon.svg";
+import TimerIcon from "../../assets/TimerIcon.svg";
+import { playNotificationSound } from "../../lib/utils";
 
 
 const StopWatchComp = () => {
-    return (
-        <div className='stopWatchCompMainContainer'><div className="StopWatchTopContainer">
-            <StopWatchTimer />
-        </div>
-            <div className="StopWatchmiddleContainer">
-                <StopWatchBtn img={closeIcon} color={'darkred'} />
-                <StopWatchBtn img={Pause} color={'purple'} />
-            </div>
-            <div className="StopWatchbottomContainer">
-                <img src={stopwatchPlus} alt="" />
-                <img src={FullScreen} alt="" />
-            </div></div>
-    )
-}
+    const [mode, setMode] = useState("stopwatch");
 
-export default StopWatchComp
+    const [stopwatchTime, setStopwatchTime] = useState(0);
+    const [stopwatchRunning, setStopwatchRunning] = useState(false);
+
+
+    const [timerDuration, setTimerDuration] = useState(60000);
+    const [timerRemaining, setTimerRemaining] = useState(0);
+    const [timerRunning, setTimerRunning] = useState(false);
+    const [activeTodoId, setActiveTodoId] = useState(null);
+
+
+    const intervalRef = useRef(null);
+    const [tick, _setTick] = useState(0);
+    const topRef = useRef(null);
+    const [isFullscreen, setIsFullscreen] = useState(false);
+    const [showTimerModal, setShowTimerModal] = useState(false);
+    const [showNotification, setShowNotification] = useState(false);
+    const [notificationTime, setNotificationTime] = useState("");
+
+
+    useEffect(() => {
+        const handleStartStopwatch = (event) => {
+            const { id, duration } = event.detail || {};
+            if (!id) return;
+            if (duration && (duration.hours > 0 || duration.minutes > 0)) {
+                const ms = (duration.hours * 3600 + duration.minutes * 60) * 1000;
+                setActiveTodoId(id);
+                setMode("timer");
+                setTimerDuration(ms);
+                setTimerRemaining(ms);
+                setTimerRunning(true);
+            }
+        };
+
+        const handlePauseTimer = (event) => {
+            const pausedId = event?.detail?.id;
+            if (!pausedId) return;
+
+            if (pausedId === activeTodoId) {
+                setTimerRunning(false);
+                window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
+            }
+        };
+
+        window.addEventListener("startStopwatch", handleStartStopwatch);
+        window.addEventListener("pauseTimer", handlePauseTimer);
+
+        return () => {
+            window.removeEventListener("startStopwatch", handleStartStopwatch);
+            window.removeEventListener("pauseTimer", handlePauseTimer);
+        };
+    }, [activeTodoId]);
+
+
+    const isRunning = mode === "stopwatch" ? stopwatchRunning : timerRunning;
+    const time = mode === "stopwatch" ? stopwatchTime : timerRemaining;
+    const duration = timerDuration;
+
+    const toggleFullscreen = async () => {
+        try {
+            const doc = document;
+            const isFs = doc.fullscreenElement || doc.webkitFullscreenElement || null;
+
+            if (isFs) {
+                if (doc.exitFullscreen) await doc.exitFullscreen();
+                else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+                setIsFullscreen(false);
+                return;
+            }
+
+            const el = topRef.current;
+            if (!el) return;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+            setIsFullscreen(true);
+        } catch (e) {
+            console.warn("Fullscreen toggle failed", e);
+        }
+    };
+    const circleSize = isFullscreen ? "600px" : "150px";
+    const labelFont = isFullscreen ? "85px" : "21px";
+    const thickness = "4px";
+
+
+    useEffect(() => {
+        if (!stopwatchRunning) return;
+
+        let start = Date.now();
+        let previousTime = stopwatchTime;
+
+        const loop = setInterval(() => {
+            const now = Date.now();
+            const diff = now - start;
+            setStopwatchTime(previousTime + diff);
+        }, 100);
+
+        return () => clearInterval(loop);
+    }, [stopwatchRunning, stopwatchTime]);
+
+
+    useEffect(() => {
+        if (!timerRunning) return;
+
+        let start = Date.now();
+        let previousTime = timerRemaining;
+
+        const loop = setInterval(() => {
+            const now = Date.now();
+            const diff = now - start;
+            const updated = previousTime - diff;
+
+            if (updated <= 0) {
+                setTimerRemaining(0);
+                setTimerRunning(false);
+
+                if (activeTodoId) window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
+                const nowStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                setNotificationTime(nowStr);
+                setShowNotification(true);
+
+                try { playNotificationSound(); } catch (e) { console.warn(e); }
+
+                setTimeout(() => setShowNotification(false), 5000);
+                clearInterval(loop);
+                return;
+            }
+            setTimerRemaining(updated);
+        }, 100);
+
+        return () => clearInterval(loop);
+    }, [timerRunning, timerRemaining, activeTodoId]);
+
+    const reset = () => {
+        clearInterval(intervalRef.current);
+        if (mode === "timer") {
+            setTimerRunning(false);
+            setTimerRemaining(timerDuration);
+        } else {
+            setStopwatchRunning(false);
+            setStopwatchTime(0);
+        }
+    };
+
+    const clearTimer = () => {
+        clearInterval(intervalRef.current);
+        setTimerRunning(false);
+        setTimerRemaining(0);
+        setTimerDuration(0);
+    };
+
+    const formatTime = (ms) => {
+        const total = Math.floor(ms / 1000);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        const mm = String(m).padStart(2, "0");
+        const ss = String(s).padStart(2, "0");
+        if (h > 0) {
+            const hh = String(h).padStart(2, "0");
+            return `${hh}:${mm}:${ss}`;
+        }
+        return `${mm}:${ss}`;
+    };
+
+    const progress = mode === "timer" ? (time / duration) * 100 : 100;
+
+    const _handleAddTime = () => {
+
+        const sec = prompt("Enter seconds:");
+        if (!sec) return;
+        const newDuration = Number(sec) * 1000;
+        setTimerDuration(newDuration);
+        setTimerRemaining(newDuration);
+    };
+
+    const handlePlayPause = () => {
+        if (mode === "timer" && (!timerRemaining || timerRemaining <= 0)) {
+            setShowTimerModal(true);
+            return;
+        }
+        if (mode === "stopwatch") {
+            setStopwatchRunning(prev => !prev);
+        } else {
+
+            if (timerRunning) {
+                setTimerRunning(false);
+                if (activeTodoId) window.dispatchEvent(new CustomEvent("timerStopped", { detail: { id: activeTodoId } }));
+            } else {
+                setTimerRunning(true);
+            }
+        }
+    };
+
+    const handleModalDone = (ms) => {
+        if (!ms || ms <= 0) return;
+        setTimerDuration(ms);
+        setTimerRemaining(ms);
+        setTimerRunning(true);
+    };
+
+    const handleModalClose = () => setShowTimerModal(false);
+
+    return (
+        <div className="stopWatchCompMainContainer">
+
+            <div className="StopWatchTopContainer" ref={topRef} style={isFullscreen ? { position: "relative" } : {}}>
+                {isFullscreen && (
+                    <button
+                        className="minimizeBtn"
+                        onClick={toggleFullscreen}
+                        style={{
+                            position: "absolute",
+                            top: "20px",
+                            right: "20px",
+                            zIndex: 1000,
+                            background: "#8B5CF6",
+                            color: "white",
+                            border: "none",
+                            borderRadius: "50%",
+                            width: "40px",
+                            height: "40px",
+                            fontSize: "20px",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    >
+                        −
+                    </button>
+                )}
+
+                <CircularProgress value={progress + tick + 0} size={circleSize} thickness={thickness} capIsRound borderRadius="50%" trackColor="rgba(255,255,255,0.2)" color="white">
+                    <CircularProgressLabel
+                        style={{
+                            fontSize: labelFont,
+                            fontWeight: 600,
+                            fontFamily: "Inter",
+                            color: "white"
+                        }}
+                    >
+                        {formatTime(time)}
+                    </CircularProgressLabel>
+                </CircularProgress>
+
+                {isFullscreen && (
+                    <button
+                        onClick={handlePlayPause}
+                        style={{
+                            position: "absolute",
+                            bottom: "40px",
+                            left: "50%",
+                            transform: "translateX(-50%)",
+                            zIndex: 1000,
+                            background: "rgba(0,0,0,0.4)",
+                            border: "none",
+                            borderRadius: "12px",
+                            padding: "18px",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    >
+                        <img src={isRunning ? pauseBtn : playBtn} alt="play-pause" style={{ width: "48px", height: "48px" }} />
+                    </button>
+                )}
+
+                <TimerModal isOpen={showTimerModal} onClose={handleModalClose} onDone={handleModalDone} />
+
+
+                {showNotification && (
+                    <div className="macos-notification">
+                        <div className="notification-left">
+                            <img src={StopWatchIcon} alt="app" className="notification-app-icon" />
+                        </div>
+                        <div className="notification-content">
+                            <div className="notification-title">Timer Hit Zero</div>
+                            <div className="notification-message">What’s next on your list?</div>
+                        </div>
+                        <div className="notification-time">{notificationTime}</div>
+                        <button
+                            className="notification-close"
+                            onClick={() => setShowNotification(false)}
+                            aria-label="close"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                )}
+            </div>
+
+
+            <div className="StopWatchmiddleContainer">
+                <StopWatchBtn img={mode === "timer" && !isRunning ? clearIcon : restartIcon} color="darkred" onClick={() => {
+
+                    if (mode === "timer" && !isRunning) {
+                        clearTimer();
+                    } else {
+                        reset();
+                    }
+                }} />
+                <StopWatchBtn
+                    img={isRunning ? pauseBtn : playBtn}
+                    color="purple"
+                    onClick={handlePlayPause}
+                />
+            </div>
+
+            <div className="StopWatchbottomContainer">
+                <div className="addTimeBtn">
+                </div>
+
+                <div className="stopwatchToggle">
+                    <div className="toggleContainer">
+                        <div
+                            className={`toggleIndicator ${mode === "stopwatch" ? "left" : "right"}`}
+                        />
+
+                        <img
+                            src={StopWatchIcon}
+                            className={`toggleIcon ${mode === "stopwatch" ? "active" : ""}`}
+                            onClick={() => setMode("stopwatch")}
+                            alt="image"
+                        />
+
+                        <img
+                            src={TimerIcon}
+                            className={`toggleIcon ${mode === "timer" ? "active" : ""}`}
+                            onClick={() => setMode("timer")}
+                            alt="image"
+                        />
+                    </div>
+                </div>
+
+                <button className="fullscreenBtn" onClick={toggleFullscreen}>
+                    <img src={expandBtn} alt="expand" />
+                </button>
+            </div>
+
+
+        </div>
+    );
+};
+
+export default StopWatchComp;

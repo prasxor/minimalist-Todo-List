@@ -1,5 +1,6 @@
 .TodoListSubMainContainer {
   height: 103px;
+  min-height: 103px;
   width: 100%;
   border-radius: 8px;
   background-color: #0f172a;
@@ -9,15 +10,12 @@
   padding: 15px;
 }
 
-/* Left red bar */
 .importantTag {
   width: 12px;
   height: 100%;
-  /* background-color: #ff0000; */
   border-radius: 8px;
 }
 
-/* Middle section */
 .TodoListContext {
   height: 100%;
   width: 70%;
@@ -27,9 +25,7 @@
   flex-direction: row;
 }
 
-/* Radio container */
 .TodoListContextRadio {
-  /* border: 1px solid blue; */
   height: 100%;
   width: 30px;
   margin: 0 5px;
@@ -73,7 +69,6 @@
   transform: scale(1);
 }
 
-/* Task title + tags */
 .TodoListContextTitles {
   height: 100%;
   width: 100%;
@@ -82,14 +77,12 @@
   justify-content: center;
   flex-direction: column;
   gap: 2px;
-  /* border: 1px solid red; */
 }
 
 .TodoListContextTitles h3 {
   text-align: left;
   font-size: 17px;
   font-weight: bold;
-  /* border: 1px solid blue; */
   width: 100%;
   height: 50%;
   display: flex;
@@ -102,7 +95,6 @@
   justify-content: flex-start;
   flex-direction: row;
   gap: 14px;
-  /* border: 1px solid red; */
   width: 100%;
   height: 50%;
 }
@@ -122,7 +114,6 @@
   justify-content: center;
 }
 
-/* Right button container */
 .TodolistRightContainer {
   width: 30%;
   display: flex;
@@ -133,7 +124,6 @@
   gap: 15px;
 }
 
-/* Radio Animations */
 @keyframes checked-radio-4 {
   0% {
     transform: rotate(0) translateY(-4.8vw) scale(0.2);
@@ -169,7 +159,6 @@
   }
 }
 
-/* Custom label animation */
 label {
   display: inline-block;
   height: 20px;
@@ -185,7 +174,6 @@ label {
   display: none;
 }
 
-/* Purple radio button animation */
 #radio-4 + label {
   background: #8b5cf6;
   animation-delay: 0.6s;

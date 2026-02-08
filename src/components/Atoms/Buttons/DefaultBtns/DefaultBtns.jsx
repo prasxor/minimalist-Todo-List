@@ -7,7 +7,7 @@ const DefaultBtns = ({ title, img }) => {
   return (
     <button className='DefaultbtnsContainer'>
       {img &&
-        <img src={img} alt="" />}
+        <img src={img} alt="image" />}
       {title}
     </button>
   )

@@ -3,7 +3,7 @@
   width: max-content;
   min-width: 83px;
   background-color: #ff000077;
-  /* opacity: 25%; */
+
   border: 1px solid #334155;
   border-radius: 12px;
   display: flex;
@@ -18,7 +18,7 @@
   height: 10px;
   width: 10px;
   border-radius: 50%;
-  /* background-color: red; */
+
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,62 +1,63 @@
-.DesktopNavbarMainContainer{
-    height: 85px;
-    /* border: 1px solid red; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 76.7%;
-    border-radius: 18px;
-    background-color: #1D283A !important;
-    /* background-color:red !important; */
-    border: 2px solid #334155;
-    color: white;
-    flex-direction: row;
-    top: 5%;
-    position: absolute;
+.DesktopNavbarMainContainer {
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  border-radius: 18px;
+  background-color: #1d283a !important;
+
+  border: 2px solid #334155;
+  color: white;
+  flex-direction: row;
+  top: 5%;
 }
 
-.DesktopNavbarSubContainer1{
-    /* border: 1px solid green; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    width: 20%;
-    border-top-left-radius: 18px;
-    border-bottom-left-radius: 18px;
-    
+.DesktopNavbarSubContainer1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 20%;
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
 }
 
-.DesktopNavbarSubContainer1 h1{
-    font-family: "Inter", sans-serif;
-    font-weight: bold;
-    font-size: 22px;
+.DesktopNavbarSubContainer1 h1 {
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
+  font-size: 22px;
 }
 
-.DesktopNavbarSubContainer2{
-width: 60%;
-height: 100%;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-direction: column;
+.DesktopNavbarSubContainer2 {
+  width: 60%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 
-.DesktopNavbarSubContainer3{
-    width: 20%;
-    height: 100%;
-    /* border: 1px solid green; */
-    border-top-right-radius: 18px;
-    border-bottom-right-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 5%;
-    
-    
+.DesktopNavbarSubContainer3 {
+  width: 20%;
+  height: 100%;
+
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5%;
 }
 
-.DesktopNavbarSubContainer3 img{
-    /* border: 1px solid red; */
-    height: 50%;
+.DesktopNavbarSubContainer3 img {
+  height: 50%;
+}
+
+.mainlogoImg {
+  height: 50%;
+  width: 100%;
+  object-fit: contain;
 }
